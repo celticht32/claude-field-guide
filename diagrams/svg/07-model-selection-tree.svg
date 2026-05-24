@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540">
+
+<defs>
+  <style>
+    .bg { fill: #FBFBF9; }
+    .panel { fill: #FFFFFF; stroke: #D5D5D0; stroke-width: 1; }
+    .panel-h { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 1.5; }
+    .panel-w { fill: #FBE5E5; stroke: #C23B22; stroke-width: 1.5; }
+    .panel-g { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #1F3A5F; stroke-width: 2; marker-end: url(#arrowhead); }
+    .arrow-dotted { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 4 3; marker-end: url(#arrowhead-light); }
+    .text { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .text-bold { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1F3A5F; }
+    .text-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+    .text-small { font-family: Arial, sans-serif; font-size: 11px; fill: #555; }
+    .text-mono { font-family: 'Courier New', monospace; font-size: 12px; fill: #222; }
+    .layer1 { fill: #FFF4E1; stroke: #D49B3F; stroke-width: 2; }
+    .layer2 { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 2; }
+    .layer3 { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 2; }
+  </style>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#1F3A5F" />
+  </marker>
+  <marker id="arrowhead-light" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+  </marker>
+</defs>
+
+<rect width="900" height="540" class="bg"/>
+<text x="450" y="36" class="text-title" text-anchor="middle">Which model? — A decision tree with concrete signals</text>
+
+<!-- Root: start with Sonnet -->
+<rect x="320" y="64" width="260" height="56" rx="8" class="panel-h"/>
+<text x="450" y="88" class="text-bold" text-anchor="middle">Default: Sonnet 4.6</text>
+<text x="450" y="106" class="text-small" text-anchor="middle">~98% of Opus on coding, 40% cheaper, faster</text>
+
+<line x1="450" y1="120" x2="450" y2="150" class="arrow"/>
+
+<!-- Q1: short, repetitive, high-volume? -->
+<rect x="290" y="150" width="320" height="56" rx="8" class="panel"/>
+<text x="450" y="174" class="text-bold" text-anchor="middle">Is this short, well-defined, repetitive?</text>
+<text x="450" y="192" class="text-small" text-anchor="middle">(extraction, classification, routing, summarization at scale)</text>
+
+<line x1="610" y1="180" x2="700" y2="180" class="arrow"/>
+<text x="655" y="172" class="text-small" text-anchor="middle">Yes</text>
+<rect x="700" y="155" width="170" height="56" rx="8" class="panel-g"/>
+<text x="785" y="180" class="text-bold" text-anchor="middle">Haiku 4.5</text>
+<text x="785" y="196" class="text-small" text-anchor="middle">$1/$5, fast, 200K ctx</text>
+
+<line x1="450" y1="206" x2="450" y2="236" class="arrow"/>
+<text x="475" y="224" class="text-small">No</text>
+
+<!-- Q2: hard reasoning? -->
+<rect x="290" y="236" width="320" height="56" rx="8" class="panel"/>
+<text x="450" y="260" class="text-bold" text-anchor="middle">Genuinely hard reasoning?</text>
+<text x="450" y="278" class="text-small" text-anchor="middle">(architecture, multi-file refactor, subtle debugging)</text>
+
+<line x1="610" y1="266" x2="700" y2="266" class="arrow"/>
+<text x="655" y="258" class="text-small" text-anchor="middle">Yes</text>
+<rect x="700" y="240" width="170" height="56" rx="8" class="panel-w"/>
+<text x="785" y="266" class="text-bold" text-anchor="middle">Opus 4.7</text>
+<text x="785" y="282" class="text-small" text-anchor="middle">$5/$25, 1M ctx</text>
+
+<line x1="450" y1="292" x2="450" y2="322" class="arrow"/>
+<text x="475" y="310" class="text-small">No</text>
+
+<!-- Q3: long agentic Claude Code session? -->
+<rect x="290" y="322" width="320" height="56" rx="8" class="panel"/>
+<text x="450" y="346" class="text-bold" text-anchor="middle">Long autonomous Claude Code session?</text>
+<text x="450" y="364" class="text-small" text-anchor="middle">(many-step refactor, agent-team, build-test-iterate loop)</text>
+
+<line x1="610" y1="352" x2="700" y2="352" class="arrow"/>
+<text x="655" y="344" class="text-small" text-anchor="middle">Yes</text>
+<rect x="700" y="326" width="170" height="56" rx="8" class="panel-w"/>
+<text x="785" y="352" class="text-bold" text-anchor="middle">Opus 4.7</text>
+<text x="785" y="368" class="text-small" text-anchor="middle">heavy lifter</text>
+
+<line x1="450" y1="378" x2="450" y2="410" class="arrow"/>
+<text x="475" y="397" class="text-small">No</text>
+
+<!-- Stay on Sonnet -->
+<rect x="290" y="410" width="320" height="56" rx="8" class="panel-h"/>
+<text x="450" y="434" class="text-bold" text-anchor="middle">Stay on Sonnet 4.6</text>
+<text x="450" y="452" class="text-small" text-anchor="middle">Most professional work lives here.</text>
+
+<text x="450" y="510" class="text-small" text-anchor="middle">Switch up only when Sonnet visibly struggles. Switch down when cost adds up on simple work.</text>
+</svg>

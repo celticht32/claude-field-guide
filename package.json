@@ -1,0 +1,20 @@
+{
+  "name": "claude-best-practices",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build pipeline for the Claude Best Practices white paper. The deliverables are in docs/; this package builds them from source.",
+  "license": "CC-BY-NC-ND-4.0",
+  "scripts": {
+    "build:diagrams": "cd build && node make-diagrams.js && node make-diagram-09.js",
+    "build:leadership": "cd build && node build-leadership.js",
+    "build:techlead": "cd build && node build-techlead.js",
+    "build:impl": "cd build && node build-impl.js",
+    "build:all": "npm run build:leadership && npm run build:techlead && npm run build:impl"
+  },
+  "dependencies": {
+    "docx": "^9.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

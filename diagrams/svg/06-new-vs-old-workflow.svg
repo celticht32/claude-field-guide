@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420">
+
+<defs>
+  <style>
+    .bg { fill: #FBFBF9; }
+    .panel { fill: #FFFFFF; stroke: #D5D5D0; stroke-width: 1; }
+    .panel-h { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 1.5; }
+    .panel-w { fill: #FBE5E5; stroke: #C23B22; stroke-width: 1.5; }
+    .panel-g { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #1F3A5F; stroke-width: 2; marker-end: url(#arrowhead); }
+    .arrow-dotted { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 4 3; marker-end: url(#arrowhead-light); }
+    .text { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .text-bold { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1F3A5F; }
+    .text-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+    .text-small { font-family: Arial, sans-serif; font-size: 11px; fill: #555; }
+    .text-mono { font-family: 'Courier New', monospace; font-size: 12px; fill: #222; }
+    .layer1 { fill: #FFF4E1; stroke: #D49B3F; stroke-width: 2; }
+    .layer2 { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 2; }
+    .layer3 { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 2; }
+  </style>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#1F3A5F" />
+  </marker>
+  <marker id="arrowhead-light" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+  </marker>
+</defs>
+
+<rect width="900" height="420" class="bg"/>
+<text x="450" y="36" class="text-title" text-anchor="middle">Starting a new chat — old workflow vs. new workflow</text>
+
+<!-- Left: old workflow -->
+<rect x="40" y="60" width="380" height="340" rx="8" class="panel-w"/>
+<text x="230" y="86" class="text-bold" text-anchor="middle" fill="#C23B22">Without the three layers</text>
+
+<text x="60" y="130" class="text">1. Open New Chat</text>
+<text x="60" y="158" class="text">2. Type a paragraph: who you are, what repo,</text>
+<text x="60" y="186" class="text">   what versions, licensing, formatting rules,</text>
+<text x="60" y="214" class="text">   "do not guess" reminder...</text>
+<text x="60" y="242" class="text">3. Type the actual question</text>
+<text x="60" y="270" class="text">4. Wait for clarifying questions</text>
+<text x="60" y="298" class="text">5. Answer them</text>
+<text x="60" y="326" class="text">6. Get to work</text>
+
+<rect x="60" y="320" width="340" height="60" rx="6" class="panel-w"/>
+<text x="230" y="343" class="text-bold" text-anchor="middle" fill="#C23B22">Cost</text>
+<text x="230" y="362" class="text-small" text-anchor="middle">~1,500+ input tokens of preamble. 2–3 turns before</text>
+<text x="230" y="376" class="text-small" text-anchor="middle">work starts. Repeated every single chat.</text>
+
+<!-- Arrow between -->
+<text x="450" y="220" class="text-title" text-anchor="middle" fill="#3F7B3F">→</text>
+
+<!-- Right: new workflow -->
+<rect x="480" y="60" width="380" height="340" rx="8" class="panel-g"/>
+<text x="670" y="86" class="text-bold" text-anchor="middle" fill="#3F7B3F">With the three layers</text>
+
+<text x="500" y="130" class="text">1. Open the right Project (or open</text>
+<text x="500" y="162" class="text">   Claude Code in the repo)</text>
+<text x="500" y="194" class="text">2. New chat</text>
+<text x="500" y="226" class="text">3. Type the actual question</text>
+<text x="500" y="258" class="text">4. Get to work</text>
+
+<rect x="500" y="320" width="340" height="60" rx="6" class="panel-g"/>
+<text x="670" y="343" class="text-bold" text-anchor="middle" fill="#3F7B3F">Cost</text>
+<text x="670" y="362" class="text-small" text-anchor="middle">The preamble is loaded automatically.</text>
+<text x="670" y="376" class="text-small" text-anchor="middle">0–1 clarifying turns. Same context every chat.</text>
+</svg>

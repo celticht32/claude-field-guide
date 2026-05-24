@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+
+<defs>
+  <style>
+    .bg { fill: #FBFBF9; }
+    .panel { fill: #FFFFFF; stroke: #D5D5D0; stroke-width: 1; }
+    .panel-h { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 1.5; }
+    .panel-w { fill: #FBE5E5; stroke: #C23B22; stroke-width: 1.5; }
+    .panel-g { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #1F3A5F; stroke-width: 2; marker-end: url(#arrowhead); }
+    .arrow-dotted { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 4 3; marker-end: url(#arrowhead-light); }
+    .text { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .text-bold { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1F3A5F; }
+    .text-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+    .text-small { font-family: Arial, sans-serif; font-size: 11px; fill: #555; }
+    .text-mono { font-family: 'Courier New', monospace; font-size: 12px; fill: #222; }
+    .layer1 { fill: #FFF4E1; stroke: #D49B3F; stroke-width: 2; }
+    .layer2 { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 2; }
+    .layer3 { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 2; }
+  </style>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#1F3A5F" />
+  </marker>
+  <marker id="arrowhead-light" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+  </marker>
+</defs>
+
+<rect width="900" height="480" class="bg"/>
+<text x="450" y="36" class="text-title" text-anchor="middle">What loads where — the three surfaces</text>
+
+<!-- Three columns: claude.ai, Claude Desktop, Claude Code -->
+<rect x="40" y="70" width="260" height="380" rx="8" class="panel"/>
+<text x="170" y="98" class="text-bold" text-anchor="middle">claude.ai (web/mobile)</text>
+
+<rect x="320" y="70" width="260" height="380" rx="8" class="panel"/>
+<text x="450" y="98" class="text-bold" text-anchor="middle">Claude Desktop</text>
+
+<rect x="600" y="70" width="260" height="380" rx="8" class="panel"/>
+<text x="730" y="98" class="text-bold" text-anchor="middle">Claude Code (terminal)</text>
+
+<!-- Rows for what each loads -->
+<line x1="40" y1="120" x2="860" y2="120" stroke="#CCC" stroke-width="1"/>
+
+<!-- Row: User Preferences -->
+<text x="60" y="148" class="text">User Preferences</text>
+<text x="58" y="148" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="340" y="148" class="text">User Preferences</text>
+<text x="338" y="148" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="620" y="148" class="text">User Preferences</text>
+<text x="618" y="148" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<!-- Row: Project instructions -->
+<text x="60" y="180" class="text">Project instructions</text>
+<text x="58" y="180" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="340" y="180" class="text">Project instructions</text>
+<text x="338" y="180" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="620" y="180" class="text">Project instructions</text>
+<text x="618" y="180" class="text-bold" fill="#C23B22">✗ </text>
+
+<!-- Row: Project knowledge files -->
+<text x="60" y="212" class="text">Project knowledge files</text>
+<text x="58" y="212" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="340" y="212" class="text">Project knowledge files</text>
+<text x="338" y="212" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="620" y="212" class="text">Project knowledge files</text>
+<text x="618" y="212" class="text-bold" fill="#C23B22">✗ </text>
+
+<!-- Row: CLAUDE.md -->
+<text x="60" y="244" class="text">CLAUDE.md</text>
+<text x="58" y="244" class="text-bold" fill="#C23B22">✗ </text>
+
+<text x="340" y="244" class="text">CLAUDE.md</text>
+<text x="338" y="244" class="text-bold" fill="#C23B22">✗ </text>
+
+<text x="620" y="244" class="text">CLAUDE.md</text>
+<text x="618" y="244" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<!-- Row: Skills -->
+<text x="60" y="276" class="text">Skills (.claude/skills/)</text>
+<text x="58" y="276" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="340" y="276" class="text">Skills (.claude/skills/)</text>
+<text x="338" y="276" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="620" y="276" class="text">Skills (.claude/skills/)</text>
+<text x="618" y="276" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<!-- Row: MCP Connectors -->
+<text x="60" y="308" class="text">MCP Connectors</text>
+<text x="58" y="308" class="text-bold" fill="#3F7B3F">✓ </text>
+<text x="80" y="324" class="text-small">(per account)</text>
+
+<text x="340" y="308" class="text">MCP Servers</text>
+<text x="338" y="308" class="text-bold" fill="#3F7B3F">✓ </text>
+<text x="360" y="324" class="text-small">(local config.json)</text>
+
+<text x="620" y="308" class="text">MCP Servers</text>
+<text x="618" y="308" class="text-bold" fill="#3F7B3F">✓ </text>
+<text x="640" y="324" class="text-small">(per-repo or global)</text>
+
+<!-- Row: Past-chat search -->
+<text x="60" y="356" class="text">Past-chat search</text>
+<text x="58" y="356" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="340" y="356" class="text">Past-chat search</text>
+<text x="338" y="356" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="620" y="356" class="text">Past-chat search</text>
+<text x="618" y="356" class="text-bold" fill="#C23B22">✗ </text>
+
+<!-- Row: File creation -->
+<text x="60" y="388" class="text">File creation</text>
+<text x="58" y="388" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="340" y="388" class="text">File creation</text>
+<text x="338" y="388" class="text-bold" fill="#3F7B3F">✓ </text>
+
+<text x="620" y="388" class="text">File creation</text>
+<text x="618" y="388" class="text-bold" fill="#3F7B3F">✓ </text>
+<text x="640" y="404" class="text-small">(direct filesystem)</text>
+
+<!-- Note at bottom -->
+<text x="450" y="465" class="text-small" text-anchor="middle">As of May 2026. Capabilities evolve — verify current state before relying on edge cases.</text>
+</svg>

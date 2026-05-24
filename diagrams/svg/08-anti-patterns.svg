@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+
+<defs>
+  <style>
+    .bg { fill: #FBFBF9; }
+    .panel { fill: #FFFFFF; stroke: #D5D5D0; stroke-width: 1; }
+    .panel-h { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 1.5; }
+    .panel-w { fill: #FBE5E5; stroke: #C23B22; stroke-width: 1.5; }
+    .panel-g { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #1F3A5F; stroke-width: 2; marker-end: url(#arrowhead); }
+    .arrow-dotted { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 4 3; marker-end: url(#arrowhead-light); }
+    .text { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .text-bold { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1F3A5F; }
+    .text-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+    .text-small { font-family: Arial, sans-serif; font-size: 11px; fill: #555; }
+    .text-mono { font-family: 'Courier New', monospace; font-size: 12px; fill: #222; }
+    .layer1 { fill: #FFF4E1; stroke: #D49B3F; stroke-width: 2; }
+    .layer2 { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 2; }
+    .layer3 { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 2; }
+  </style>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#1F3A5F" />
+  </marker>
+  <marker id="arrowhead-light" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+  </marker>
+</defs>
+
+<rect width="900" height="480" class="bg"/>
+<text x="450" y="36" class="text-title" text-anchor="middle">Anti-patterns to stop doing</text>
+
+
+    <rect x="40" y="80" width="400" height="100" rx="8" class="panel-w"/>
+    <text x="56" y="106" class="text-bold" fill="#C23B22">1. Pasting credentials in prompts</text>
+    <text x="56" y="134" class="text-small">API keys, passwords, customer data into chat history</text>
+    <text x="56" y="152" class="text-small">that may be retained.</text>
+  
+
+    <rect x="460" y="80" width="400" height="100" rx="8" class="panel-w"/>
+    <text x="476" y="106" class="text-bold" fill="#C23B22">2. Dumping the whole repo as attachments</text>
+    <text x="476" y="134" class="text-small">Cheap for you, expensive for context. Use Projects</text>
+    <text x="476" y="152" class="text-small">with targeted file references instead.</text>
+  
+
+    <rect x="40" y="200" width="400" height="100" rx="8" class="panel-w"/>
+    <text x="56" y="226" class="text-bold" fill="#C23B22">3. Using Claude as the system of record</text>
+    <text x="56" y="254" class="text-small">Chat history is not durable storage. Move decisions</text>
+    <text x="56" y="272" class="text-small">into committed docs.</text>
+  
+
+    <rect x="460" y="200" width="400" height="100" rx="8" class="panel-w"/>
+    <text x="476" y="226" class="text-bold" fill="#C23B22">4. Letting trailing offers turn into busy-work</text>
+    <text x="476" y="254" class="text-small">"Would you like me to also..." becomes 5 follow-up</text>
+    <text x="476" y="272" class="text-small">tasks you never asked for.</text>
+  
+
+    <rect x="40" y="320" width="400" height="100" rx="8" class="panel-w"/>
+    <text x="56" y="346" class="text-bold" fill="#C23B22">5. Skipping verification on version-sensitive facts</text>
+    <text x="56" y="374" class="text-small">Training data ages fast. Search before quoting</text>
+    <text x="56" y="392" class="text-small">prices, APIs, plan tiers.</text>
+  
+
+    <rect x="460" y="320" width="400" height="100" rx="8" class="panel-w"/>
+    <text x="476" y="346" class="text-bold" fill="#C23B22">6. Same correction in chat over and over</text>
+    <text x="476" y="374" class="text-small">If you have said it 3+ times, it belongs in User</text>
+    <text x="476" y="392" class="text-small">Preferences — not the chat.</text>
+  
+
+<text x="450" y="465" class="text-small" text-anchor="middle">Anti-patterns are more valuable than best practices — they prevent self-inflicted wounds.</text>
+</svg>

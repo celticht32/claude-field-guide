@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480">
+
+<defs>
+  <style>
+    .bg { fill: #FBFBF9; }
+    .panel { fill: #FFFFFF; stroke: #D5D5D0; stroke-width: 1; }
+    .panel-h { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 1.5; }
+    .panel-w { fill: #FBE5E5; stroke: #C23B22; stroke-width: 1.5; }
+    .panel-g { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #1F3A5F; stroke-width: 2; marker-end: url(#arrowhead); }
+    .arrow-dotted { fill: none; stroke: #888; stroke-width: 1.5; stroke-dasharray: 4 3; marker-end: url(#arrowhead-light); }
+    .text { font-family: Arial, sans-serif; font-size: 13px; fill: #222; }
+    .text-bold { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #1F3A5F; }
+    .text-title { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #1F3A5F; }
+    .text-small { font-family: Arial, sans-serif; font-size: 11px; fill: #555; }
+    .text-mono { font-family: 'Courier New', monospace; font-size: 12px; fill: #222; }
+    .layer1 { fill: #FFF4E1; stroke: #D49B3F; stroke-width: 2; }
+    .layer2 { fill: #E8F0F8; stroke: #2E75B6; stroke-width: 2; }
+    .layer3 { fill: #E6F2E6; stroke: #3F7B3F; stroke-width: 2; }
+  </style>
+  <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#1F3A5F" />
+  </marker>
+  <marker id="arrowhead-light" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+    <polygon points="0 0, 10 3.5, 0 7" fill="#888" />
+  </marker>
+</defs>
+
+<rect width="900" height="480" class="bg"/>
+<text x="450" y="36" class="text-title" text-anchor="middle">Skills as agent-behavior fences</text>
+<text x="450" y="58" class="text-small" text-anchor="middle">A skill defines the rules the agent operates under for a class of tasks — including what NOT to do.</text>
+
+<!-- Three example skills -->
+<rect x="40" y="90" width="260" height="320" rx="8" class="panel"/>
+<text x="170" y="118" class="text-bold" text-anchor="middle">couchbase-mcp</text>
+<text x="170" y="134" class="text-small" text-anchor="middle">(operational skill)</text>
+
+<text x="60" y="170" class="text-bold">Allows</text>
+<text x="60" y="190" class="text-small">• Query, index, sizing tools</text>
+<text x="60" y="208" class="text-small">• Admin reads</text>
+<text x="60" y="226" class="text-small">• Schema inspection</text>
+
+<text x="60" y="262" class="text-bold" fill="#C23B22">Fences (what NOT to do)</text>
+<text x="60" y="282" class="text-small">• No DROP without confirm</text>
+<text x="60" y="300" class="text-small">• No bucket flush on prod</text>
+<text x="60" y="318" class="text-small">• No user creation without</text>
+<text x="60" y="332" class="text-small">  RBAC walkthrough</text>
+
+<text x="60" y="368" class="text-bold">Triggers on</text>
+<text x="60" y="386" class="text-small">"query", "index", "slow",</text>
+<text x="60" y="402" class="text-small">"explain plan"</text>
+
+<rect x="320" y="90" width="260" height="320" rx="8" class="panel"/>
+<text x="450" y="118" class="text-bold" text-anchor="middle">customer-data-handling</text>
+<text x="450" y="134" class="text-small" text-anchor="middle">(governance fence)</text>
+
+<text x="340" y="170" class="text-bold">Allows</text>
+<text x="340" y="190" class="text-small">• Anonymized examples</text>
+<text x="340" y="208" class="text-small">• Schema discussion</text>
+<text x="340" y="226" class="text-small">• Pattern-level advice</text>
+
+<text x="340" y="262" class="text-bold" fill="#C23B22">Fences</text>
+<text x="340" y="282" class="text-small">• Never include real names</text>
+<text x="340" y="300" class="text-small">• Never reference specific</text>
+<text x="340" y="316" class="text-small">  customer engagements</text>
+<text x="340" y="332" class="text-small">  in generated docs</text>
+
+<text x="340" y="368" class="text-bold">Triggers on</text>
+<text x="340" y="386" class="text-small">"customer", "engagement",</text>
+<text x="340" y="402" class="text-small">"production data"</text>
+
+<rect x="600" y="90" width="260" height="320" rx="8" class="panel"/>
+<text x="730" y="118" class="text-bold" text-anchor="middle">deployment-runbook</text>
+<text x="730" y="134" class="text-small" text-anchor="middle">(workflow fence)</text>
+
+<text x="620" y="170" class="text-bold">Allows</text>
+<text x="620" y="190" class="text-small">• Pre-flight checks</text>
+<text x="620" y="208" class="text-small">• Rollback procedures</text>
+<text x="620" y="226" class="text-small">• Health verification</text>
+
+<text x="620" y="262" class="text-bold" fill="#C23B22">Fences</text>
+<text x="620" y="282" class="text-small">• Never deploy without</text>
+<text x="620" y="300" class="text-small">  rollback plan in chat</text>
+<text x="620" y="318" class="text-small">• Never skip pre-flight</text>
+<text x="620" y="332" class="text-small">• Confirm before each step</text>
+
+<text x="620" y="368" class="text-bold">Triggers on</text>
+<text x="620" y="386" class="text-small">"deploy", "release",</text>
+<text x="620" y="402" class="text-small">"rollout"</text>
+
+<text x="450" y="460" class="text-small" text-anchor="middle">The fence isn't enforced by Claude alone — it's a contract you and the agent both check against. The skill makes that contract visible.</text>
+</svg>

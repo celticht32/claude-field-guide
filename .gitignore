@@ -1,0 +1,38 @@
+# Build artifacts (the .docx files in docs/ ARE the deliverable and stay tracked)
+*.pdf
+*.tmp
+*.bak
+
+# Node.js
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python (used by the SVG-to-PNG conversion)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local-only build outputs
+build/*.docx
+build/*.pdf
+build/ig-page-*.jpg
+build/ls-page-*.jpg
+build/tl-page-*.jpg
+
+# Temporary working directories
+tmp/
+out/
