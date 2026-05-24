@@ -6,7 +6,7 @@ children.push(L.h1('5. Data classification — what may live where'));
 
 children.push(L.p('This is the single most important governance artifact in the guide. It needs to be reviewed and approved at the team-lead level before being asked of the team. The defaults below are conservative; you can make them stricter, but you should not loosen them without a documented reason.'));
 
-children.push(L.imageWithHeight('/home/claude/work/diagrams/04-data-classification-matrix.png', 580, 320));
+children.push(L.imageWithHeight('../diagrams/png/04-data-classification-matrix.png', 580, 320));
 children.push(L.caption('Figure 6. The data-classification matrix. The default policy: no credentials, no regulated data, no customer-identifiable data in any layer.'));
 
 children.push(L.h2('How to apply this'));
@@ -45,7 +45,7 @@ children.push(L.h1('6. Anti-patterns — what to stop doing'));
 
 children.push(L.p('Anti-patterns are more valuable to socialize than best practices. A team that knows what not to do prevents self-inflicted wounds. A team that only knows what to do still walks into the same failure modes the next person walked into.'));
 
-children.push(L.imageWithHeight('/home/claude/work/diagrams/08-anti-patterns.png', 580, 320));
+children.push(L.imageWithHeight('../diagrams/png/08-anti-patterns.png', 580, 320));
 children.push(L.caption('Figure 7. The six anti-patterns shown in the diagram are the most common. Four more, named below, are worth knowing about too.'));
 
 children.push(L.h2('1. Pasting credentials in prompts'));
@@ -192,7 +192,7 @@ children.push(L.p('Enterprises have a class of operations that need consistent g
 
 children.push(L.p('A skill is a natural home for those rules because it triggers on the relevant work. When a practitioner asks Claude to "deploy the new release," the deployment skill loads, and the rules in that skill apply — including the rules about what not to do. The fence is not a wall the practitioner has to remember to put up; it is a property of the work itself.'));
 
-children.push(L.imageWithHeight('/home/claude/work/diagrams/05-skills-as-fences.png', 580, 320));
+children.push(L.imageWithHeight('../diagrams/png/05-skills-as-fences.png', 580, 320));
 children.push(L.caption('Figure 8. Three example skills illustrating the fence pattern. Each specifies both what to do (allows) and what not to do (fences) for a class of tasks.'));
 
 children.push(L.callout('Lesson learned',

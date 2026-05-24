@@ -6,6 +6,22 @@ The white paper does not use semantic versioning. Documents are dated; each rele
 
 ---
 
+## [v1.0.2] — May 2026
+
+Sync-pass fixes caught during a full repo verification.
+
+### Fixed
+- **Absolute paths in build scripts.** `build/impl-part2.js` referenced `/home/claude/work/diagrams/` for three diagram embeds (data classification matrix, anti-patterns, skills-as-fences). These were originally fixed in v1.0 but were silently reintroduced during the v1.0.1 sync when an updated working-directory file overwrote the corrected repo file. Now uses `../diagrams/png/` consistently.
+- **LinkedIn hero generator path.** `announcements/linkedin/make-hero.js` had an absolute write path; now writes to `./Claude_Field_Guide_LinkedIn_Hero.svg` relative to the script.
+- **Anti-pattern count in §15 of the Implementation Guide.** The delta-from-Setup-Guide section said "Eight named anti-patterns" but the actual count is now ten (after v1.0.1 added #9 and #10). Corrected.
+
+### Notes
+- All three documents rebuild byte-identical (Implementation Guide) or within 3-byte metadata variance (Leadership Summary, Technical Lead Summary) when built from inside the repo.
+- All cross-references (Section N, §N, Figure N) verified to resolve to sections that exist.
+- No remaining absolute paths anywhere in the repo.
+
+---
+
 ## [v1.0.1] — May 2026
 
 Tactical refinements to the Implementation Guide based on coverage review against widely-circulated public guidance.

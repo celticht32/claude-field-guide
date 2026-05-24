@@ -88,5 +88,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" wid
 <text x="600" y="1170" class="byline" text-anchor="middle">Chris Ahrendt · May 2026</text>
 </svg>`;
 
-fs.writeFileSync('/home/claude/work/Claude_Field_Guide_LinkedIn_Hero.svg', svg);
+fs.writeFileSync('./Claude_Field_Guide_LinkedIn_Hero.svg', svg);
 console.log('wrote Claude_Field_Guide_LinkedIn_Hero.svg');

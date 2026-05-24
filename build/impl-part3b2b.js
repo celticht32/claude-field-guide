@@ -24,7 +24,7 @@ children.push(L.bullet([L.bold('Troubleshooting catalog (Section 13). '), L.plai
 children.push(L.h2('New content not in the prior guide'));
 
 children.push(L.bullet([L.bold('Data classification matrix (Section 5). '), L.plain('Maps content types to layer eligibility. The most important governance artifact in the package.')]));
-children.push(L.bullet([L.bold('Anti-patterns chapter (Section 6). '), L.plain('Eight named anti-patterns with examples.')]));
+children.push(L.bullet([L.bold('Anti-patterns chapter (Section 6). '), L.plain('Ten named anti-patterns with examples.')]));
 children.push(L.bullet([L.bold('Onboarding checklist (Section 7). '), L.plain('Day 1 / Week 1 / Month 1 structure.')]));
 children.push(L.bullet([L.bold('MCP and connector risk posture (Section 9). '), L.plain('Risk stratification, per-surface notes, the hallucination concern.')]));
 children.push(L.bullet([L.bold('Cost and usage governance (Section 10). '), L.plain('Plan tier mapping, governance recommendations, when to escalate.')]));
