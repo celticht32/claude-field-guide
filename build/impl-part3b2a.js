@@ -239,7 +239,7 @@ children.push(L.h1('14. What is in this package'));
 
 children.push(L.p('The deliverable bundles this guide together with seven template files and the two companion documents. The templates stay as plain Markdown intentionally — you paste their raw text into claude.ai settings fields, project instructions fields, and repo files. A docx wrapper around them would just get in the way of that copy-paste.'));
 
-children.push(...L.code(`claude-best-practices/
+children.push(...L.code(`claude-field-guide/
 ├── Claude_Best_Practices_Leadership_Summary.docx           ← Part 1
 ├── Claude_Best_Practices_Technical_Lead_Summary.docx       ← Part 2
 ├── Claude_Best_Practices_Implementation_Guide.docx         ← Part 3 (this document)

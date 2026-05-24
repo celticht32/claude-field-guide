@@ -64,3 +64,5 @@ The "infographic" genre of Claude content circulating in 2025–2026 was a usefu
 ---
 
 *Last updated: see the "As of" date on each document's cover page.*
+
+*Repository: [github.com/celticht32/claude-field-guide](https://github.com/celticht32/claude-field-guide)*

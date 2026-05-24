@@ -1,5 +1,5 @@
 {
-  "name": "claude-best-practices",
+  "name": "claude-field-guide",
   "version": "1.0.0",
   "private": true,
   "description": "Build pipeline for the Claude Best Practices white paper. The deliverables are in docs/; this package builds them from source.",

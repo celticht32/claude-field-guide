@@ -1,0 +1,31 @@
+I spent weeks writing a 60-page white paper about working with Claude. Using Claude.
+
+About halfway through, the build script broke mid-table. The output stopped, the file on disk was syntactically broken, and the symptom looked exactly like a network timeout. It wasn't. The actual cause was an output-length limit on a single turn. Retrying without changing the approach would have hit the same wall forever.
+
+That failure became §12 of the paper.
+
+The bigger insight wasn't the limit itself — it was that I'd been thinking about Claude the wrong way. I'd been treating it as a prompt-in, answer-out tool. The right framing is closer to a colleague who needs context to do good work, and context is something you can engineer.
+
+The framework I landed on is three layers of persistent context:
+
+→ User Preferences (universal — every chat, every device)
+→ Projects (domain — per workspace)
+→ CLAUDE.md (repo — per codebase)
+
+When all three are loaded, the texture of the work changes. The 5-minute "let me explain who I am and what I'm working on" preamble disappears. Round-trips drop from 5+ to 1-2. The same advice that gets ignored when buried in chat history becomes consistent when it lives in the right layer.
+
+The paper is opinionated. It takes positions that disagree with prevailing public guidance — defaulting to Sonnet instead of Opus, skills as enforcement boundaries (not just productivity tools), the advisory/triggered/deterministic distinction for Claude Code rules. Each contested position is labeled. Agree or disagree, you'll know where you stand.
+
+Three documents:
+
+📋 Leadership Summary (~9 pages) — why standardize
+🎯 Technical Lead Summary (~20 pages) — what to decide
+🔧 Implementation Guide (~60 pages) — how to do it
+
+Plus seven copy-paste templates and the source for the build pipeline that produced it. CC BY-NC-ND licensed. Public to read, no contributions accepted, issues welcome.
+
+The repo: github.com/celticht32/claude-field-guide
+
+If you've been getting value from Claude but feel like you're leaving more on the table than you're capturing, this is the framework I'd hand you.
+
+#Claude #AI #AIEngineering #Enterprise #DeveloperTools #Anthropic #AIBestPractices #ContextEngineering #ClaudeCode #LLM
