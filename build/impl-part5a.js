@@ -5,13 +5,13 @@ children.push(L.h1('9.5. Privacy and data retention'));
 
 children.push(L.p('Enterprise readers ask early: what does Anthropic do with the content we put into Claude? The honest summary is that the answer depends on the plan tier and the surface. This section gives the shape of the current policies and points to the places where the specifics need verification.'));
 
-children.push(L.callout('Watch out',
+children.push(...L.callout('Watch out',
   'Privacy policies, data retention windows, and training opt-outs change. The summaries below are accurate to the best of this guide\'s knowledge as of May 2026, but the specifics need to be re-verified against Anthropic\'s current privacy documentation before being relied upon in a compliance context. Where a number matters for your decision, get it from the source on the day you need it.',
   'warning'));
 
 children.push(L.h2('The shape of the policy, by plan tier'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Plan tier', 'Used for training by default?', 'Retention window (typical)', 'Notes'],
   [
     ['Free', 'Yes (opt-out available)', '~30 days for deleted content; longer if flagged for safety', 'Most permissive plan for Anthropic, most restrictive for you on data use.'],
@@ -35,7 +35,9 @@ children.push(L.bullet([L.bold('Training-data use is plan-dependent and opt-able
 
 children.push(L.h2('What this means for the data-classification matrix'));
 
-children.push(L.p('The data-classification matrix in Section 5 is conservative on purpose. The reason is that even on plan tiers with strong privacy terms:'));
+children.push(L.p('The data-classification matrix in Section 5 is conservative on purpose.'));
+
+children.push(L.p('The reason is that even on plan tiers with strong privacy terms:'));
 
 children.push(L.bullet('Safety-flagged content may be retained beyond your normal window.'));
 children.push(L.bullet('Plan terms can change; what is true today may not be true at renewal.'));
@@ -58,10 +60,9 @@ children.push(L.bullet([L.bold('Zero-retention configurations. '), L.plain('Avai
 
 children.push(L.bullet([L.bold('Audit and admin controls. '), L.plain('Team and Enterprise plans surface usage data, member management, and content access controls that personal plans do not.')]));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'This section is a starting point, not legal advice. A compliance team that needs to formally approve Claude for a sensitive use case will need to review Anthropic\'s current Trust Center materials, request the DPA, and likely have an exchange with sales or legal before making a determination. The framework here helps you ask the right questions; it does not answer them.',
   'note'));
 
-children.push(L.pageBreak());
 
 }; // end module

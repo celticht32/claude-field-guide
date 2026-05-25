@@ -4,7 +4,7 @@
 
 **How to use:** Copy everything between the two `---` lines below and paste it into that field. Then save. It will now apply to every chat you have, on every device, including Claude Desktop.
 
-**Keep it under ~500 words.** If you find yourself adding domain-specific Couchbase facts, those belong in a Project instead.
+**Keep it under ~500 words.** If you find yourself adding domain-specific facts, those belong in a Project instead.
 
 ---
 

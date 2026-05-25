@@ -10,10 +10,9 @@ children.push(L.p('Cowork is worth knowing about for two reasons. First, if Clau
 
 children.push(L.p('This guide does not cover Cowork in depth — it is a fast-moving surface and the specifics will age. The structural rules in this guide apply to Cowork as they apply to claude.ai. The data-classification matrix (Section 5) is particularly relevant: Cowork\'s local-file access expands the surface where sensitive data can leak into context, and the matrix is the right starting point for thinking about that.'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'If your team is rolling out Cowork alongside (or instead of) Claude Code, the User Preferences template from this guide is still the right starting point. The other layers may need adaptation — Projects work the same way; the "CLAUDE.md" equivalent for Cowork is whatever local-file conventions you adopt.',
   'note'));
 
-children.push(L.pageBreak());
 
 }; // end module

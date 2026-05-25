@@ -45,7 +45,6 @@ children.push(new Paragraph({
   alignment: AlignmentType.CENTER,
   children: [new TextRun({ text: 'This document absorbs and supersedes the May 24, 2026 Claude setup guide.', size: 20, italics: true, color: '888888' })],
 }));
-children.push(L.pageBreak());
 
 // ===== Pull in each part, in final structural order =====
 require('./impl-part1a')(children, L);           // §1

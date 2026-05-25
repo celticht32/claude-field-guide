@@ -30,13 +30,15 @@ children.push(L.bullet('The "As of" date on each document\'s cover page advances
 
 children.push(L.h3('The judgment-driven updates'));
 
-children.push(L.p('When something changes that affects the position the paper takes — a new operational feature, a meaningful capability gap that closes, a new failure mode worth naming — the update is bigger than a date change. Ask Claude to:'));
+children.push(L.p('When something changes that affects the position the paper takes — a new operational feature, a meaningful capability gap that closes, a new failure mode worth naming — the update is bigger than a date change.'));
+
+children.push(L.p('Ask Claude to:'));
 
 children.push(L.numbered('Read the existing document set end to end so it has the structural context.'));
 children.push(L.numbered('Propose where the new content fits — usually a specific section, sometimes a new subsection.'));
 children.push(L.numbered('Draft the addition in the existing voice (the documents are written in a particular register; new content should not jar against it).'));
 children.push(L.numbered('Update cross-references in adjacent sections if the new content changes what they should point to.'));
-children.push(L.numbered('Add a CHANGELOG.md entry that explains both what changed and why the change is worth making.'));
+children.push(L.bullet('Add a CHANGELOG.md entry that explains both what changed and why the change is worth making.'));
 
 children.push(L.h3('What to never let Claude do unsupervised'));
 
@@ -54,7 +56,7 @@ children.push(L.h3('The chunked-build rule'));
 
 children.push(L.p('When regenerating any of the three docx files, follow the chunked-build pattern documented in Section 12. The Implementation Guide is large enough that a single tool call to regenerate it will hit output-length limits. The build orchestrator splits the work into multiple part files for exactly this reason. The CLAUDE.md at the root of the repo encodes this rule explicitly.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'The pattern of "let Claude do mechanical updates, keep human judgment on structural ones" is itself a lesson from this document\'s production. When the build script for the Implementation Guide grew past a certain size, attempting to regenerate it in one tool call failed silently mid-output. The mechanical fix was to chunk the build. The human-judgment piece was deciding what counted as a "chunk boundary" — that decision had to be made by a person who understood the document\'s structure, not by automation alone.',
   'lesson'));
 
@@ -67,6 +69,5 @@ children.push(L.bullet([L.bold('The repo carries a CHANGELOG.md '), L.plain('tha
 children.push(L.bullet([L.bold('Semantic versioning '), L.plain('is intentionally not used. Documents are not software; trying to decide whether a typo fix is a patch and an added section is a minor bump is not worth the overhead.')]));
 children.push(L.bullet([L.bold('The three documents version together. '), L.plain('Cross-references between them assume the same vintage; updating only one creates drift.')]));
 
-children.push(L.pageBreak());
 
 }; // end module

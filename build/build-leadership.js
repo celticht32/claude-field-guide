@@ -37,10 +37,9 @@ children.push(new Paragraph({
   alignment: AlignmentType.CENTER,
   children: [new TextRun({ text: 'See also: Technical Lead Summary, Implementation Guide', size: 20, italics: true, color: '888888' })],
 }));
-children.push(L.pageBreak());
 
 // ===== Section 1: The argument in one page =====
-children.push(L.h1('1. The argument in one page'));
+children.push(L.h1NewPage('1. The argument in one page'));
 
 children.push(L.p('Claude is an AI assistant from Anthropic. Most organizations adopt it as a productivity tool and stop there. That undersells what it actually is and overspends on what it costs to use well. This document makes three claims and recommends a posture.'));
 
@@ -70,7 +69,6 @@ children.push(L.bullet('Treat skills (reusable, scoped behaviors) as the mechani
 children.push(L.bullet('Default to the mid-tier model. Reserve the heavyweight model for the work that visibly needs it.'));
 children.push(L.bullet('Maintain a short, named list of anti-patterns the organization will not tolerate, and surface them in onboarding.'));
 
-children.push(L.pageBreak());
 
 // ===== Section 2: What Claude is, and what changes in 2026 =====
 children.push(L.h1('2. What Claude is, and what changed by 2026'));
@@ -98,7 +96,6 @@ children.push(L.p('Enterprise adoption of AI assistants tends to follow a predic
 
 children.push(L.p('Most organizations are between the first and second wave in mid-2026. The window to standardize before the configurations diverge is open, but narrowing. This document is intended to support that standardization decision.'));
 
-children.push(L.pageBreak());
 
 // ===== Section 3: The three-layer model =====
 children.push(L.h1('3. The three-layer model in one diagram'));
@@ -106,11 +103,11 @@ children.push(L.h1('3. The three-layer model in one diagram'));
 children.push(L.p('The core mechanism is simple. Three layers of persistent context stack like concentric rings. Each layer covers what the inner layer cannot. More-specific layers override more-general ones when they conflict, which is rarely.'));
 
 children.push(L.imageWithHeight('../diagrams/png/01-three-layer-model.png', 580, 348));
-children.push(L.caption('Figure 1. The three layers of persistent context. User Preferences load on every chat, Projects on every chat inside that project, and CLAUDE.md on every Claude Code session in that repository.'));
+children.push(L.caption('Figure 1 - The three layers of persistent context'));
 
 children.push(L.h2('What goes in each layer'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Layer', 'Holds', 'Loaded by'],
   [
     ['User Preferences',
@@ -130,11 +127,10 @@ children.push(L.h2('The first principle the model embodies'));
 
 children.push(L.p('If a user finds themselves typing the same context into Claude across multiple chats, that context belongs in one of the three layers. The rule of thumb the implementation guide uses: if a person has said the same thing to Claude more than three times across different chats, the correction belongs in User Preferences, not in the chat.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'Several teams adopting Claude have reported that the largest single productivity gain came not from a model upgrade but from setting up User Preferences correctly. The most common failure mode is keeping all context in the chat and re-typing it each session.',
   'lesson'));
 
-children.push(L.pageBreak());
 
 // ===== Section 4: Governance posture =====
 children.push(L.h1('4. The governance posture this enables'));
@@ -146,7 +142,7 @@ children.push(L.h2('Where can which kind of content live?'));
 children.push(L.p('A data-classification matrix maps the kinds of content an organization handles to the layers where each may safely live. Credentials, regulated data, and customer-identifiable information should never appear in any layer that may be shared, synced, or committed to a public repository. Domain context and reference material belong in the project layer. Personal workflow rules belong in the user-preferences layer.'));
 
 children.push(L.imageWithHeight('../diagrams/png/04-data-classification-matrix.png', 580, 320));
-children.push(L.caption('Figure 2. The data-classification matrix the Implementation Guide elaborates. The pattern: more-specific layers can hold more-specific content, but no layer may hold credentials or regulated data.'));
+children.push(L.caption('Figure 2 - Data-classification matrix'));
 
 children.push(L.h2('What can the agent do, and what must it not do?'));
 
@@ -154,22 +150,25 @@ children.push(L.p('Skills — reusable, scoped packages of behavior that trigger
 
 children.push(L.p('This is a stronger pattern than asking each user to remember the rules each time. The skill loads when relevant, applies the rules consistently, and is versionable in the same way as any other piece of code.'));
 
-children.push(L.callout('Contested recommendation',
+children.push(...L.callout('Contested recommendation',
   'Treating skills primarily as security fences (rather than as productivity boosters) is not the dominant framing in current public guidance about Claude. The Implementation Guide adopts this framing because, in an enterprise context, the marginal value of a consistent fence around sensitive workflows is high — higher than the productivity uplift of one more reusable workflow.',
   'contested'));
 
 children.push(L.h2('When is the answer current enough to trust?'));
 
-children.push(L.p('Models do not know facts that postdate their training, and they sometimes know facts that have since changed. The verification posture this document recommends: for any fact that is version-sensitive, price-sensitive, or policy-sensitive — software versions, pricing, plan tiers, regulatory specifics — the user (or the configuration) should require the model to verify against current documentation rather than answer from training data. This is a cheap rule to apply and a low-cost lesson when it is forgotten.'));
+children.push(L.p('Models do not know facts that postdate their training, and they sometimes know facts that have since changed. The verification posture this document recommends:'));
 
-children.push(L.pageBreak());
+children.push(L.p('For any fact that is version-sensitive, price-sensitive, or policy-sensitive — software versions, pricing, plan tiers, regulatory specifics — the user (or the configuration) should require the model to verify against current documentation rather than answer from training data.'));
+
+children.push(L.p('This is a cheap rule to apply and a low-cost lesson when it is forgotten.'));
+
 
 // ===== Section 5: What this commits the organization to =====
 children.push(L.h1('5. What this commits the organization to'));
 
 children.push(L.p('Adopting the posture in this document is not free, but the costs are bounded and the work is mostly one-time. A realistic profile:'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Effort', 'Who does it', 'How long', 'How often'],
   [
     ['Define the User Preferences template', 'Tech lead + a sample of practitioners', '1–2 hours', 'Once; revise quarterly'],
@@ -186,11 +185,10 @@ children.push(L.h2('What this does not commit the organization to'));
 
 children.push(L.p('The posture in this document does not require a specific licensing tier, a procurement decision beyond what the organization may already have made, or a custom deployment. It does not require building anything from scratch. The artifacts produced (templates, matrices, skills) are plain text files. They live in the same source-control system the organization already uses for code and documentation.'));
 
-children.push(L.callout('Opinion',
+children.push(...L.callout('Opinion',
   'The largest risk in adopting Claude broadly is not technical and not financial. It is letting the configurations diverge across teams until standardization becomes a migration project rather than an editorial decision. Acting before the divergence sets in is materially cheaper than acting after.',
   'opinion'));
 
-children.push(L.pageBreak());
 
 // ===== Section 6: Where to go next =====
 children.push(L.h1('6. Where to go next'));
@@ -208,11 +206,11 @@ children.push(L.h2('Reading order'));
 children.push(L.numbered('Skim this document to confirm posture and sign off on direction.'));
 children.push(L.numbered('Hand the Technical Lead Summary to whoever will own the rollout.'));
 children.push(L.numbered('The owner uses the Implementation Guide as their working reference.'));
-children.push(L.numbered('Templates from the Implementation Guide get adapted to the organization and committed to source control.'));
+children.push(L.bullet('Templates from the Implementation Guide get adapted to the organization and committed to source control.'));
 
 children.push(L.p('All three documents and the supporting templates are versioned together. The "As of" date on the cover of each document indicates the verification cut-off — the date beyond which any specific claim about pricing, plan tiers, or model availability should be re-verified before being relied upon.'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'This document is a position paper. It expresses a recommendation grounded in evidence from current public documentation and from observed patterns of use. Where the document expresses a contested view, it is labelled as such. Where it states a fact subject to change, the "As of" date applies. Disagreement on specific recommendations is healthy; the structure is the part worth standardizing on.',
   'note'));
 

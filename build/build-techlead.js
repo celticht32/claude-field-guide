@@ -37,10 +37,9 @@ children.push(new Paragraph({
   alignment: AlignmentType.CENTER,
   children: [new TextRun({ text: 'See also: Leadership Summary, Implementation Guide', size: 20, italics: true, color: '888888' })],
 }));
-children.push(L.pageBreak());
 
 // ===== Section 1: Structural overview =====
-children.push(L.h1('1. Structural overview'));
+children.push(L.h1NewPage('1. Structural overview'));
 
 children.push(L.p('This document is the bridge between the Leadership Summary and the Implementation Guide. It assumes you have read the Leadership Summary, or that you can skip the "why" and want the "what to decide" and "what to watch for." If you have not read the Leadership Summary, the short version: Claude becomes substantially more valuable when configured rather than just used; the configuration mechanism is also the governance mechanism; standardizing now is materially cheaper than standardizing later.'));
 
@@ -58,7 +57,6 @@ children.push(L.h2('What this document does not decide'));
 
 children.push(L.p('Three things stay with the Implementation Guide because they are practitioner concerns, not lead-level decisions: the precise wording of templates (a starting point is provided, and the team will adapt), the step-by-step setup instructions (those are mechanical), and the troubleshooting catalog (those are reactive — read them when something breaks).'));
 
-children.push(L.pageBreak());
 
 // ===== Section 2: The three-layer model, in operational detail =====
 children.push(L.h1('2. The three-layer model, in operational detail'));
@@ -66,11 +64,11 @@ children.push(L.h1('2. The three-layer model, in operational detail'));
 children.push(L.p('The Leadership Summary introduced the layers conceptually. This section adds the operational facts you need to make decisions about them.'));
 
 children.push(L.imageWithHeight('../diagrams/png/01-three-layer-model.png', 580, 348));
-children.push(L.caption('Figure 1. The three layers, with their load timing and edit cadence.'));
+children.push(L.caption('Figure 1 - The three layers'));
 
 children.push(L.h2('Where the content actually lives'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Layer', 'Storage location', 'Persistence', 'Sharing model'],
   [
     ['User Preferences', 'claude.ai account profile field', 'Synced to Anthropic, follows the account across devices', 'Per-user only; not shared with team'],
@@ -86,27 +84,30 @@ children.push(L.p('Note the second-order implication: the data-classification ma
 children.push(L.h2('The decision tree for placing context'));
 
 children.push(L.imageWithHeight('../diagrams/png/02-context-decision-tree.png', 580, 360));
-children.push(L.caption('Figure 2. The decision tree the Implementation Guide elaborates in step-by-step form.'));
+children.push(L.caption('Figure 2 - Context-placement decision tree'));
 
 children.push(L.h2('What loads where, across the three product surfaces'));
 
 children.push(L.imageWithHeight('../diagrams/png/03-surface-load-map.png', 580, 320));
-children.push(L.caption('Figure 3. The surface-load map. Particularly worth internalizing: Claude Code does not read Project instructions, and claude.ai does not read CLAUDE.md.'));
+children.push(L.caption('Figure 3 - Surface-load map'));
 
-children.push(L.p('The asymmetry in Figure 3 is the most common source of confusion when teams first adopt the model. The mental model that makes it stick: persistent context lives on the surface that loaded it. claude.ai and Claude Desktop share an account-level surface (so they share Projects). Claude Code lives in the filesystem of your laptop (so it reads CLAUDE.md). The User Preferences layer is the only one that crosses every surface because it is account-level and surface-agnostic.'));
+children.push(L.p('The asymmetry in Figure 3 is the most common source of confusion when teams first adopt the model. The mental model that makes it stick:'));
 
-children.push(L.callout('Lesson learned',
+children.push(L.p('Persistent context lives on the surface that loaded it.'));
+
+children.push(L.p('claude.ai and Claude Desktop share an account-level surface (so they share Projects). Claude Code lives in the filesystem of your laptop (so it reads CLAUDE.md). The User Preferences layer is the only one that crosses every surface because it is account-level and surface-agnostic.'));
+
+children.push(...L.callout('Lesson learned',
   'Teams that adopt this model frequently encounter the failure mode "I edited the project instructions and Claude Code still doesn\'t know about them." Claude Code is not part of claude.ai. Project context for Claude Code lives in CLAUDE.md, not in a project. This is documented in Section 3.5 of the Implementation Guide.',
   'lesson'));
 
-children.push(L.pageBreak());
 
 // ===== Section 3: Model selection =====
 children.push(L.h1('3. Model selection — when to use what'));
 
 children.push(L.p('The model lineup as of May 2026 is three tiers. The pricing relationship is roughly 5:3:1 across them. The capability gap between Sonnet and Opus is much smaller than the price gap; Haiku is materially less capable than either but materially faster and cheaper.'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Model', 'Context', 'Price (in / out per Mtok)', 'Best at'],
   [
     ['Claude Opus 4.7', '1M tokens', '$5 / $25', 'Hardest reasoning, long agentic Claude Code sessions, multi-file refactoring'],
@@ -123,13 +124,13 @@ children.push(L.p([
 children.push(L.h2('The decision tree, with concrete signals'));
 
 children.push(L.imageWithHeight('../diagrams/png/07-model-selection-tree.png', 580, 348));
-children.push(L.caption('Figure 4. The model-selection decision tree. The default sits at the top and you switch only when the signals at the right are present.'));
+children.push(L.caption('Figure 4 - Model-selection decision tree'));
 
 children.push(L.h2('Concrete scenarios, mapped to model'));
 
 children.push(L.p('Generic guidance ("use Sonnet for most things") is not specific enough to be useful in practice. Here is a more concrete mapping based on the kinds of work technical teams actually do:'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Scenario', 'Recommended model', 'Why'],
   [
     ['Drafting a status update, summary, or short doc', 'Sonnet 4.6', 'Sonnet is fast, capable, and the cost is irrelevant on a subscription'],
@@ -149,15 +150,14 @@ children.push(L.buildTable(
   [3800, 1980, 3580],
 ));
 
-children.push(L.callout('Contested recommendation',
+children.push(...L.callout('Contested recommendation',
   'A meaningful number of public sources recommend defaulting to Opus on the grounds that "the cost difference is small in absolute terms and the quality difference is real." This document disagrees. On a subscription plan, the message-quota cost of Opus is real (Opus burns the quota faster), and on the API the 1.67x cost gap accumulates fast at scale. Sonnet is the right default for organizations; reach for Opus when the work visibly needs it, not as the starting position.',
   'contested'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'When you switch models mid-session, the new model picks up the existing conversation, but it does not necessarily reproduce the prior model\'s reasoning style. If a Sonnet session has been working well, switching to Opus partway through usually changes the texture of responses noticeably. This is not a bug — it is the model swap doing what you asked. The lesson: switch at chat boundaries when possible.',
   'lesson'));
 
-children.push(L.pageBreak());
 
 // ===== Section 4: Data classification matrix =====
 children.push(L.h1('4. Data classification — what may live where'));
@@ -165,7 +165,7 @@ children.push(L.h1('4. Data classification — what may live where'));
 children.push(L.p('This matrix is the single most important governance artifact this document set produces. It needs to be approved at the lead level before being asked of the team. The default values in Figure 5 are conservative; the lead may make them stricter, but should not loosen them without a documented reason.'));
 
 children.push(L.imageWithHeight('../diagrams/png/04-data-classification-matrix.png', 580, 320));
-children.push(L.caption('Figure 5. The data-classification matrix. The default policy: no credentials, no regulated data, no customer-identifiable data in any layer. Domain context belongs in projects. Repo-specific facts belong in CLAUDE.md (with the same restriction since the repo may be public).'));
+children.push(L.caption('Figure 5 - Data-classification matrix'));
 
 children.push(L.h2('How to apply this in practice'));
 
@@ -175,13 +175,12 @@ children.push(L.p('Three categories deserve special attention:'));
 
 children.push(L.bullet([L.bold('Credentials. '), L.plain('Never. Not in any layer. Not as a "temporary" paste in a chat. If Claude needs to perform an action that requires credentials, those credentials live in a credential store and are referenced by the action, not pasted into the prompt.')]));
 children.push(L.bullet([L.bold('Customer-identifiable information. '), L.plain('Generally never. The only narrow exception is uploading a sanitized engagement deliverable to a project knowledge file in a Team or Enterprise workspace where the data-handling terms have been verified to permit it. Default to anonymization.')]));
-children.push(L.bullet([L.bold('Internal-only IP. '), L.plain('Tolerable in User Preferences and Projects on appropriate plans. Not tolerable in CLAUDE.md if the repository is or might become public. The test: would you be comfortable if this CLAUDE.md ended up in a public Gist?')]));
+children.push(L.bullet([L.bold('Internal-only IP. '), L.plain('Tolerable in User Preferences and Projects on appropriate plans. Not tolerable in CLAUDE.md if the repository is or might become public. The test: would you be comfortable if this CLAUDE.md ended up in the wild?')]));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'The matrix uses the word "NEVER" for hard restrictions. The word means what it says. A practitioner who finds themselves arguing for an exception should treat that as a signal that the workflow needs redesigning rather than the rule loosening.',
   'note'));
 
-children.push(L.pageBreak());
 
 // ===== Section 5: Skills as agent-behavior fences =====
 children.push(L.h1('5. Skills as agent-behavior fences'));
@@ -191,7 +190,7 @@ children.push(L.p('A skill is a reusable, scoped package of behavior. The skill 
 children.push(L.p('The conventional framing of skills, visible across most public guidance, is productivity-focused: a skill lets you encode a procedure once and reuse it across chats. That is true and worth doing. But there is a second framing that is more valuable in an enterprise context, and that this document recommends: skills are also the cleanest mechanism for enforcing what an agent must not do on sensitive workflows.'));
 
 children.push(L.imageWithHeight('../diagrams/png/05-skills-as-fences.png', 580, 320));
-children.push(L.caption('Figure 6. Three example skills illustrating the fence pattern. Each skill specifies both what to do (allows) and what not to do (fences) for a class of tasks.'));
+children.push(L.caption('Figure 6 - Three example skills (fence pattern)'));
 
 children.push(L.h2('Why this framing matters for enterprises'));
 
@@ -201,7 +200,7 @@ children.push(L.p('A skill is a natural home for those rules because it triggers
 
 children.push(L.h2('When to make something a skill'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Use a project when', 'Use a skill when'],
   [
     ['The context is broad — a whole domain', 'The context is procedural — a specific kind of task'],
@@ -213,7 +212,7 @@ children.push(L.buildTable(
   [4680, 4680],
 ));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'The concrete trigger for "this needs to be a skill, not a project" is when you find common standards repeating across multiple projects, or when you need a verifiable boundary on what an agent may and may not do. Skills give you a concrete contract for both — what the agent is being asked to do, and what it is being asked not to do. They are particularly valuable around data access and security on sensitive workflows.',
   'lesson'));
 
@@ -225,7 +224,6 @@ children.push(L.h2('The enforcement spectrum, in one paragraph'));
 
 children.push(L.p('Skills are one of three enforcement tiers. Advisory mechanisms (User Preferences, project instructions, CLAUDE.md) are followed about 80% of the time — fine for style, tone, and conventions. Triggered mechanisms (skills, subagents, slash commands) fire when their trigger matches — right for procedural fences. Deterministic mechanisms (Claude Code hooks, permission lists) run unconditionally — required for "must never fail" rules like "never push to main" or "always lint after edit." The Implementation Guide (§8.5) elaborates this with concrete examples; for the lead-level decision, the rule is: match the enforcement tier to the cost of one violation.'));
 
-children.push(L.pageBreak());
 
 // ===== Section 6: MCP and connector risk posture =====
 children.push(L.h1('6. MCP and connector risk posture'));
@@ -236,7 +234,7 @@ children.push(L.p('This is the highest-risk surface this document set covers. A 
 
 children.push(L.h2('A simple stratification'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Risk band', 'Examples', 'Recommended posture'],
   [
     ['Low — read-only, public or non-sensitive data', 'Weather, public reference data, internal documentation that is non-sensitive', 'Enable freely; minimal review'],
@@ -253,11 +251,10 @@ children.push(L.p('A second-order risk with connectors is that they amplify hall
 
 children.push(L.p('The mitigation is process-based, not technical. When connectors return data Claude uses to drive a decision or generate an artifact, the practitioner is responsible for verifying the data was used correctly. This is one of the places where the "review the output" rule (see §7 disaster scenarios) earns its keep.'));
 
-children.push(L.callout('Watch out',
+children.push(...L.callout('Watch out',
   'When connecting a new MCP server or installing a new connector, the agent\'s behavior may change in ways that are not obvious until you hit them. Test with low-stakes prompts before relying on the new surface for important work. Document the change in a place the team will see.',
   'warning'));
 
-children.push(L.pageBreak());
 
 // ===== Section 7: Anti-patterns and disaster scenarios =====
 children.push(L.h1('7. Anti-patterns and disaster scenarios'));
@@ -265,7 +262,7 @@ children.push(L.h1('7. Anti-patterns and disaster scenarios'));
 children.push(L.p('The single highest-leverage governance artifact, after the data-classification matrix, is a short list of named anti-patterns. People remember rules better when they have a name and a story. The Implementation Guide expands on each of these with concrete remediation; this section names them at the lead level so they can be socialized.'));
 
 children.push(L.imageWithHeight('../diagrams/png/08-anti-patterns.png', 580, 320));
-children.push(L.caption('Figure 7. Six anti-patterns to stop doing. Each one is common enough that the team will hit it without the explicit rule.'));
+children.push(L.caption('Figure 7 - Six anti-patterns'));
 
 children.push(L.h2('Disaster scenarios — what happens when Claude is wrong'));
 
@@ -276,11 +273,10 @@ children.push(L.bullet([L.bold('Define review gates for high-stakes work. '), L.
 children.push(L.bullet([L.bold('Verify against current documentation when the stakes are version-sensitive. '), L.plain('Pricing, plan tiers, API surfaces, regulatory specifics, model availability — none of these are reliably current in a model. The cost of asking the model to verify is small. The cost of acting on stale information can be large.')]));
 children.push(L.bullet([L.bold('Catch hallucinations at the source. '), L.plain('If Claude cites a source, the citation should be verifiable. If it quotes a fact you cannot find independently, treat the fact as suspect.')]));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'A specific pattern observed: when a model has been told "do not guess, ask clarifying questions" and the practitioner provides a complex prompt, the model sometimes still produces a large deliverable based on its best interpretation. The cost of asking is much smaller than the cost of throwing away a wrong deliverable. The mitigation is to make the rule firm and to be willing to stop and back up when the rule was not followed.',
   'lesson'));
 
-children.push(L.pageBreak());
 
 // ===== Section 8: Onboarding =====
 children.push(L.h1('8. Onboarding — what Day 1 and Week 1 look like'));
@@ -290,25 +286,24 @@ children.push(L.p('A new team member should not have to discover any of this on 
 children.push(L.h2('Day 1 (under 30 minutes)'));
 
 children.push(L.numbered('Receive the User Preferences template and paste it into Settings → Profile.'));
-children.push(L.numbered('Be added to the relevant team Projects (Couchbase engineering, Customer engagement, or whatever applies).'));
+children.push(L.numbered('Be added to the relevant team Projects (Software engineering, Customer engagement, or whatever applies).'));
 children.push(L.numbered('Read the Leadership Summary and skim Sections 1, 2, and 4 of the Technical Lead Summary.'));
 children.push(L.numbered('Walk through the data-classification matrix with the lead. Confirm understanding.'));
-children.push(L.numbered('Read the anti-patterns list and acknowledge it.'));
+children.push(L.bullet('Read the anti-patterns list and acknowledge it.'));
 
 children.push(L.h2('Week 1 (under 4 hours)'));
 
 children.push(L.numbered('For each repository the new member will work in, confirm CLAUDE.md exists. Read it. If it does not exist, that is signal — flag to the lead.'));
 children.push(L.numbered('Install Claude Code if their work includes Claude Code use. Test that User Preferences are loading and CLAUDE.md is being read.'));
 children.push(L.numbered('Run a starter task in each surface they will use, with the lead reviewing. Goal: surface any setup issues before they get baked in.'));
-children.push(L.numbered('Identify one workflow the new member does repeatedly and discuss whether it warrants a skill.'));
+children.push(L.bullet('Identify one workflow the new member does repeatedly and discuss whether it warrants a skill.'));
 
 children.push(L.h2('Month 1 (ongoing, async)'));
 
 children.push(L.numbered('Hold a brief retrospective. What rules from the User Preferences template are not landing? What context keeps getting re-typed? Where is configuration drift starting?'));
 children.push(L.numbered('Update the team\'s templates based on what was learned. Push the updated versions to source control.'));
-children.push(L.numbered('Identify any new anti-patterns observed and add them to the list.'));
+children.push(L.bullet('Identify any new anti-patterns observed and add them to the list.'));
 
-children.push(L.pageBreak());
 
 // ===== Section 9: Cost and usage governance =====
 children.push(L.h1('9. Cost and usage governance'));
@@ -321,7 +316,7 @@ children.push(L.p([
 
 children.push(L.h2('What costs what'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Surface', 'Cost mechanic', 'What to watch'],
   [
     ['claude.ai (Pro, Max, Team, Enterprise)', 'Fixed monthly subscription. Per-token cost is bundled. Usage limited by 5-hour message-window quotas.', 'Quota burn rate. Opus-heavy users hit quotas faster than Sonnet-default users.'],
@@ -338,7 +333,6 @@ children.push(L.bullet([L.bold('Default to the right model. '), L.plain('See §3
 children.push(L.bullet([L.bold('Watch for repeated-context inflation. '), L.plain('A user who types a 500-word preamble into every chat is paying for that preamble in tokens (on the API) or quota (on a subscription). The three-layer model eliminates this cost — Users Preferences alone may pay for itself within a week.')]));
 children.push(L.bullet([L.bold('Audit periodically. '), L.plain('Once a quarter, look at which model team members are defaulting to, what their average session length looks like, and where quota is being burned. Adjust the team\'s defaults if patterns are off.')]));
 
-children.push(L.pageBreak());
 
 // ===== Section 10: Tool comparison appendix =====
 children.push(L.h1('10. Appendix — when to use Claude vs. alternatives'));
@@ -347,7 +341,7 @@ children.push(L.p('This appendix exists because the comparison question comes up
 
 children.push(L.h2('What the major alternatives are good at'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Tool', 'Particular strength', 'Where Claude is the better choice'],
   [
     ['ChatGPT (OpenAI)', 'Native image generation, broadest plugin ecosystem, more voice-mode polish', 'When you need long-form reasoning, code, or document work where instruction-following matters more than ecosystem breadth.'],
@@ -361,26 +355,27 @@ children.push(L.h2('The honest case for Claude'));
 
 children.push(L.p('Claude\'s differentiator is instruction-following — its willingness to take a complex set of constraints and act on them coherently rather than wandering. For teams doing meaningful written work, code work, or document work, that quality compounds. For teams using AI primarily for image generation, voice assistants, or general-purpose lookup, the differentiator matters less and any modern model will do the job.'));
 
-children.push(L.callout('Opinion',
+children.push(...L.callout('Opinion',
   'Most enterprises will end up using more than one tool, because no single tool is best at everything. The strategic decision is which tool is the daily driver for serious work. The case this document makes for Claude is grounded in instruction-following, the maturity of the three-layer configuration model, and the governance hooks (skills, the layer model) that other tools do not have as cleanly.',
   'opinion'));
 
-children.push(L.pageBreak());
 
 // ===== Section 11: Where to go next =====
 children.push(L.h1('11. Where to go next'));
 
-children.push(L.p('You are now equipped to make the decisions. The Implementation Guide is where those decisions become artifacts. The next step:'));
+children.push(L.p('You are now equipped to make the decisions. The Implementation Guide is where those decisions become artifacts.'));
+
+children.push(L.p('The next step:'));
 
 children.push(L.numbered('Approve the data-classification matrix (Section 4) for the team. Adjust the row labels to match the organization\'s actual categories if needed.'));
 children.push(L.numbered('Decide which model is your team\'s default (Section 3). Document the deviations that justify upgrading or downgrading.'));
 children.push(L.numbered('Decide which workflows warrant skills as fences (Section 5). Plan to author the high-priority ones first.'));
 children.push(L.numbered('Identify what your team\'s anti-pattern list looks like (Section 7). Add organization-specific patterns to the generic list.'));
-children.push(L.numbered('Hand the Implementation Guide to the practitioner who will own the rollout.'));
+children.push(L.bullet('Hand the Implementation Guide to the practitioner who will own the rollout.'));
 
 children.push(L.p('The Implementation Guide is structured as both a how-to and a reference. The reading order it expects: read Sections 1–4 linearly to get the templates set up and the layer model in place, then dip into the remaining sections as the team encounters the problems they cover.'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'Where this document and the Implementation Guide make recommendations that conflict with public guidance you have seen elsewhere (the Opus-default question, the skills-as-fences framing, the strictness of the data-classification matrix), this document set is the authoritative version for your team. The Leadership Summary explains why standardizing matters; this document explains what to standardize on; the Implementation Guide explains how.',
   'note'));
 

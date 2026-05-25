@@ -6,11 +6,11 @@ children.push(L.h1('2. The three layers, operationally'));
 children.push(L.p('The mechanism is three stacked layers of persistent context. Each layer covers what the inner layer cannot. More-specific layers override more-general ones when they conflict, which is rare. Treat the three as concentric circles.'));
 
 children.push(L.imageWithHeight('../diagrams/png/01-three-layer-model.png', 580, 348));
-children.push(L.caption('Figure 1. The three layers. The labels on the left describe edit cadence; the labels on the right describe load timing.'));
+children.push(L.caption('Figure 1 - The three layers'));
 
 children.push(L.h2('The layer table'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Layer', 'Where it lives', 'Scope', 'Loads when', 'Edit cadence'],
   [
     ['1. User Preferences', 'claude.ai → Settings → Profile', 'Every chat, every device', 'Every message', 'Rarely — set once, tweak quarterly'],
@@ -25,22 +25,22 @@ children.push(L.h2('What loads where, across surfaces'));
 children.push(L.p('This is the asymmetry that trips up most teams the first time. Read Figure 2 carefully; the rest of this guide assumes you have internalized it.'));
 
 children.push(L.imageWithHeight('../diagrams/png/03-surface-load-map.png', 580, 320));
-children.push(L.caption('Figure 2. What loads where. claude.ai and Claude Desktop share account-level context (User Preferences, Projects). Claude Code lives in the filesystem and reads CLAUDE.md.'));
+children.push(L.caption('Figure 2 - What loads where, across surfaces'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'The most common confusion: "I edited my project instructions but Claude Code is not picking them up." Claude Code does not read Projects. Project context for Claude Code goes in CLAUDE.md (Layer 3), not in a project. This pattern has cost several first-time users a few hours of frustrated debugging.',
   'lesson'));
 
 children.push(L.h2('The decision tree: where does this piece of context belong?'));
 
 children.push(L.imageWithHeight('../diagrams/png/02-context-decision-tree.png', 580, 360));
-children.push(L.caption('Figure 3. The decision tree. The first question is always "will I retype this?" — if no, do not bother setting it up.'));
+children.push(L.caption('Figure 3 - Decision tree'));
 
 children.push(L.h2('Which layer wins when they conflict'));
 
 children.push(L.p('In practice, conflicts are rare — the layers usually reinforce each other. When they do conflict, the rule is more-specific beats more-general:'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['When this conflict happens', 'What wins', 'Why'],
   [
     ['User Preferences vs project instructions', 'Project instructions', 'The project is the more specific context. User prefs set a baseline; projects override for that domain.'],
@@ -51,7 +51,6 @@ children.push(L.buildTable(
   [3060, 2200, 4100],
 ));
 
-children.push(L.pageBreak());
 
 // ===== Section 3: Step by step setup =====
 children.push(L.h1('3. Setting up each layer, step by step'));
@@ -66,7 +65,7 @@ children.push(L.numbered('Click your initials in the bottom-left corner of the s
 children.push(L.numbered('Go to the Profile tab.'));
 children.push(L.numbered([L.plain('Find the field titled '), L.italic('What personal preferences should Claude consider in responses?')]));
 children.push(L.numbered([L.plain('Paste the contents of '), L.inlineCode('templates/01-user-preferences.md'), L.plain(' into that field.')]));
-children.push(L.numbered('Click Save.'));
+children.push(L.bullet('Click Save.'));
 
 children.push(L.h3('What belongs here'));
 children.push(L.p('Things that are true regardless of subject:'));
@@ -78,13 +77,13 @@ children.push(L.bullet('Formatting conventions — any house style for documents
 children.push(L.bullet('Model defaults — "default to Sonnet 4.6, do not lobby for Opus."'));
 
 children.push(L.h3('What does not belong here'));
-children.push(L.bullet('Domain-specific facts (Couchbase versions, customer engagement methodology, repo conventions). Those go in Projects.'));
+children.push(L.bullet('Domain-specific facts (technology versions, customer engagement methodology, repo conventions). Those go in Projects.'));
 children.push(L.bullet('Anything customer-identifiable, regulated, or secret. See §5.'));
 
 children.push(L.h3('Length guidance'));
 children.push(L.p('Around 400–550 words. Long enough to cover the universal stuff and the round-trip-saving rules, short enough not to bloat every unrelated chat. If you find yourself adding domain-specific facts, stop — those go in a Project.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'A prior version of Claude told a user "I can\'t directly create or export Word documents," wrong, and made the user copy-paste content out of a chat manually. This is the kind of capability denial that wastes a full round-trip and erodes trust. The "Your capabilities — do not underestimate them" section in the User Preferences template exists specifically to make this not happen.',
   'lesson'));
 
@@ -102,7 +101,7 @@ children.push(L.p('Use a project when all three are true: you will have more tha
 children.push(L.h3('Suggested projects to create'));
 children.push(L.p('The pattern that has worked: one project per durable domain. For most technical teams, three projects cover the vast majority of work:'));
 
-children.push(L.bullet([L.bold('Couchbase engineering '), L.plain('(or your equivalent core technical domain) — for code, architecture, migrations, debugging, repo work. This is where most chats start.')]));
+children.push(L.bullet([L.bold('Software engineering '), L.plain('(or your equivalent core technical domain) — for code, architecture, migrations, debugging, repo work. This is where most chats start.')]));
 children.push(L.bullet([L.bold('Customer engagement & methodology '), L.plain('(or your equivalent customer-facing work) — for status templates, white papers, methodology, two-tier framings.')]));
 children.push(L.bullet([L.bold('Personal / side-project '), L.plain('— anything that does not fit the first two, kept separate so its context does not leak into work chats.')]));
 
@@ -113,15 +112,15 @@ children.push(L.numbered('Name it.'));
 children.push(L.numbered('Click Edit project knowledge.'));
 children.push(L.numbered('Paste the appropriate template (02, 03, 04 from this guide\'s template set) into the instructions field.'));
 children.push(L.numbered('Drag files into the upload area to attach project knowledge (architecture docs, README files, methodology docs).'));
-children.push(L.numbered('Save.'));
+children.push(L.bullet('Save.'));
 
 children.push(L.h3('What to upload as knowledge per project'));
 children.push(L.p('Knowledge files are referenced on demand, not always-loaded. Use them for reference material that does not need to be in context every chat, but should be available when the topic comes up.'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Project', 'Knowledge to upload'],
   [
-    ['Couchbase engineering', 'README from each main repo. Any architecture documents you have produced. Generic versions of white papers (without customer names). Formatting conventions document if you keep one.'],
+    ['Software engineering', 'README from each main repo. Any architecture documents you have produced. Generic versions of white papers (without customer names). Formatting conventions document if you keep one.'],
     ['Customer engagement & methodology', 'The customer engagement status template (xlsx). The implementation methodology doc. Generic versions of white papers. Reference architecture documents.'],
     ['Personal / side-project', 'Any rule documents, character sheets, world-building notes, or other project-specific reference material.'],
   ],
@@ -196,7 +195,7 @@ children.push(L.bullet('A dependency version changes.'));
 children.push(L.bullet('You hit a recurring bug and want to encode the lesson so it does not bite you twice.'));
 children.push(L.bullet('A house rule changes (e.g., bumping to Java 21).'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'In a real Claude Code session, a long debugging chain hit compaction and lost the "LICENSE holder is X, year 2026" rule along with the "Mockito 5 strict mode" rule. The rest of the chat continued under wrong assumptions until the user noticed. After this incident, the CLAUDE.md for that repo encoded both rules permanently. Since then, the same context survives every compaction.',
   'lesson'));
 
@@ -219,26 +218,29 @@ children.push(L.p('This is a separate concern from the three layers above. MCP s
 children.push(L.h2('3.5. Starting a new chat: the new workflow'));
 
 children.push(L.imageWithHeight('../diagrams/png/06-new-vs-old-workflow.png', 580, 270));
-children.push(L.caption('Figure 4. Old workflow vs. new workflow. The preamble that used to take a paragraph to type is now loaded automatically.'));
+children.push(L.caption('Figure 4 - Old workflow vs. new workflow'));
 
 children.push(L.h3('How to start a chat that picks up the right context'));
 children.push(L.numbered('Open the appropriate Project from the sidebar (or open Claude Code in the right repo).'));
 children.push(L.numbered([L.plain('Click '), L.italic('+ New chat'), L.plain(' from inside the project (not the main "New chat" button — that creates a chat with no project context).')]));
 children.push(L.numbered('Type the actual question.'));
-children.push(L.numbered('Get to work.'));
+children.push(L.bullet('Get to work.'));
 
 children.push(L.p('The context that used to take a paragraph to type — and used 1,500+ tokens of input every time — is already loaded.'));
 
-children.push(L.pageBreak());
 
 // ===== Section 4: Model selection =====
 children.push(L.h1('4. Choosing a model'));
 
-children.push(L.p('Anthropic offers three current-generation models as of May 2026: Claude Opus 4.7, Claude Sonnet 4.6, and Claude Haiku 4.5. They differ in capability, speed, context window, and cost. Picking the right one for a given chat is a small lever with a real payoff.'));
+children.push(L.p('Anthropic offers three current-generation models as of May 2026:'));
+children.push(L.bullet('Claude Opus 4.7'));
+children.push(L.bullet('Claude Sonnet 4.6'));
+children.push(L.bullet('Claude Haiku 4.5'));
+children.push(L.p('They differ in capability, speed, context window, and cost. Picking the right one for a given chat is a small lever with a real payoff.'));
 
 children.push(L.h2('The lineup at a glance'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Model', 'Context window', 'Price (in/out per Mtok)', 'Best for'],
   [
     ['Claude Opus 4.7', '1M tokens', '$5 / $25', 'Hardest reasoning, agentic coding, long-horizon autonomous tasks'],
@@ -255,13 +257,13 @@ children.push(L.p([
 children.push(L.h2('The decision tree'));
 
 children.push(L.imageWithHeight('../diagrams/png/07-model-selection-tree.png', 580, 348));
-children.push(L.caption('Figure 5. The model-selection decision tree. Start at the top with Sonnet and only deviate when one of the signals at the right is present.'));
+children.push(L.caption('Figure 5 - Model-selection decision tree'));
 
 children.push(L.h2('Concrete scenarios, mapped to model'));
 
 children.push(L.p('Generic guidance ("Sonnet for most things") is not specific enough to be useful in practice. Here is a more concrete mapping based on the kinds of work technical teams actually do:'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Scenario', 'Model', 'Why'],
   [
     ['Drafting a status update or short doc', 'Sonnet 4.6', 'Fast and capable; cost irrelevant on subscription'],
@@ -283,7 +285,7 @@ children.push(L.buildTable(
   [3600, 1700, 4060],
 ));
 
-children.push(L.callout('Contested recommendation',
+children.push(...L.callout('Contested recommendation',
   'A meaningful number of public sources recommend defaulting to Opus on the grounds that the cost difference is small and the quality difference is real. This guide disagrees. On a subscription plan, the message-quota cost of Opus is real (Opus burns the quota faster), and on the API the 1.67x cost gap accumulates fast at scale. Sonnet is the right default for most professional work; reach for Opus when the task visibly needs it.',
   'contested'));
 
@@ -293,7 +295,7 @@ children.push(L.p('If you want one simple rule: start chats on Sonnet 4.6. Switc
 
 children.push(L.p('Do not default to Opus on every chat just because it is the most capable. The cost difference is real (1.67x Sonnet), and on routine work you will not see a quality difference that justifies it.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'When you switch models mid-session, the new model picks up the existing conversation but does not necessarily reproduce the prior model\'s reasoning style. If a Sonnet session has been working well, switching to Opus partway through usually changes the texture of responses noticeably. This is not a bug — it is the model swap doing what you asked. The lesson: switch at chat boundaries when possible. If you must switch mid-session, expect a slight discontinuity.',
   'lesson'));
 
@@ -307,6 +309,5 @@ children.push(L.h2('Older models'));
 
 children.push(L.p('Older Opus, Sonnet, and Haiku versions remain in the API but are no longer the right default — newer 4.x models are better and, in most cases, cheaper. If you have hardcoded an older model name in a script (a CLAUDE.md, a config file, a CI workflow), it is worth a periodic check to see whether you should upgrade.'));
 
-children.push(L.pageBreak());
 
 }; // end module

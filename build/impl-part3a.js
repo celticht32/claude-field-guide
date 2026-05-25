@@ -9,7 +9,7 @@ children.push(L.p('This is the highest-risk surface this guide covers. A misconf
 
 children.push(L.h2('Risk stratification'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Risk band', 'Examples', 'Posture'],
   [
     ['Low — read-only, non-sensitive', 'Weather, public reference data, internal docs that are non-sensitive', 'Enable freely; minimal review'],
@@ -45,14 +45,13 @@ children.push(L.p('A second-order risk with connectors: they amplify hallucinati
 
 children.push(L.p('The mitigation is process-based: when connectors return data Claude uses to drive a decision, the practitioner is responsible for verifying the data was used correctly. The relevant rule from User Preferences ("flag opinions as opinions, verify version-sensitive facts") applies — but the burden falls on the practitioner to invoke it.'));
 
-children.push(L.callout('Watch out',
+children.push(...L.callout('Watch out',
   'Connecting a new MCP server or installing a new connector can change the agent\'s behavior in ways that are not immediately obvious. The agent may start using the new surface even when you did not ask it to. Test with low-stakes prompts before relying on the new surface for important work, and document the change somewhere the team will see.',
   'warning'));
 
-children.push(L.callout('Opinion',
+children.push(...L.callout('Opinion',
   'Connectors and MCP servers are where the largest gains in Claude\'s usefulness will come from in the next year — and also where the largest enterprise risks will materialize. Treat them as the high-leverage, high-risk surface they are. A connector you have not thought about carefully is a connector you should not enable.',
   'opinion'));
 
-children.push(L.pageBreak());
 
 }; // end module

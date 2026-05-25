@@ -11,7 +11,7 @@ children.push(L.p([
 
 children.push(L.h2('Plan tiers and what they include'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Plan', 'Price (typical)', 'Best for'],
   [
     ['Free', '$0', 'Trying Claude, occasional casual use'],
@@ -40,6 +40,5 @@ children.push(L.bullet('Multiple team members independently maintaining the same
 children.push(L.bullet('Compliance team requests audit logs that the current plan does not provide (Team → Enterprise).'));
 children.push(L.bullet('Procurement requirements (SSO, custom retention, named contracts) that the current plan does not support (Team → Enterprise).'));
 
-children.push(L.pageBreak());
 
 }; // end module

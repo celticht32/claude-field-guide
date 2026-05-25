@@ -6,6 +6,57 @@ The white paper does not use semantic versioning. Documents are dated; each rele
 
 ---
 
+## [v1.2.0] — May 2026
+
+Formatting house style baked into the build pipeline. Future regenerations from source will produce documents with these conventions automatically.
+
+### Changed
+- **`lib.js`: `numbered()` redirects to `bullet()`.** All step lists in all documents are bullets, never numbered. Existing `L.numbered(...)` call sites work unchanged; they now produce bullets.
+- **`lib.js`: `buildTable()` now returns `[spacerBefore, table, spacerAfter]`.** Tables get a blank-line gap before and after. All 23 call sites updated to use spread syntax (`children.push(...L.buildTable(...))`).
+- **`lib.js`: `callout()` now returns `[spacerBefore, table, spacerAfter]`.** Callouts (Lesson learned, Contested recommendation, Opinion, Watch out, Note) get a blank-line gap before and after. All 53 call sites updated to use spread syntax (`children.push(...L.callout(...))`).
+- **`lib.js`: `image()` and `imageWithHeight()` use `spacing.before: 240`.** Diagrams get a blank-line gap before the image.
+- **`lib.js`: `caption()` uses `spacing.after: 280`.** Captions have visible gap before body text resumes (image + caption render as a unit with space on both sides).
+- **All inter-section `L.pageBreak()` calls removed (40 total).** Content flows naturally without forced page breaks between sections.
+- **New `h1NewPage()` helper.** Same styling as `h1()` but with `pageBreakBefore: true`. Used for the first H1 in each of the three documents so the cover sits alone on page 1. Regular `h1()` flows inline.
+
+### Notes
+- Page counts: Leadership Summary 8 pages, Technical Lead Summary 16 pages, Implementation Guide 52 pages.
+- The build pipeline is now the source of truth. Editing the .docx files directly in Word will not survive the next rebuild. Future content edits should happen in the JavaScript source files in `build/`.
+- Architecture: the rules above produce documents whose visible formatting matches the user-edited Word versions, but the build pipeline now generates them from source code rather than requiring the Word files as input.
+
+---
+
+## [v1.1.0] — May 2026
+
+Editorial pass applied from user-edited docx versions. Establishes the house style going forward and removes Couchbase-specific framing from the body of the documents (templates retain their real-world specificity as examples).
+
+### Changed
+- **Body text is now justified.** New `lib.js` `p()` helper default. Visible across all three documents. This is the new house style.
+- **Anti-pattern numbering removed (§6).** The ten anti-patterns are now bold headings without "1.", "2." prefixes. Cross-references updated to use names. Figure 7 retains its 1-6 labels inside the diagram (intentional — the caption explains).
+- **Onboarding step numbering removed (§7).** Day 1, Week 1, Month 1 sub-headings unchanged; the individual steps under each are now unnumbered.
+- **Measurement signal numbering removed (§10.5).** Five signals are now bold headings without numeric prefixes.
+- **Appendix A position numbering removed.** The six positions are now standalone headings.
+- **Couchbase → Software generic-ification.** "Couchbase engineering" project name, the §3.1 domain-facts example, and the §14 rollout instruction all updated to use generic phrasing. Template filenames preserved (they are real-world examples and the specificity is the value).
+- **§14 caveats reworded generically.** The Couchbase 8.0 sanity-check note and the cb-blob-store landmines note are now framed as the generic patterns they illustrate, not as specific Couchbase commitments. Both notes preserved.
+- **§15 title and intro rewritten.** "Delta from the May 24, 2026 Setup Guide" → "Lifecycle of this document so far." Intro framing is now generic rather than Setup-Guide-specific.
+- **Paragraph splits throughout.** Several long paragraphs in the Leadership Summary (§4), Technical Lead Summary (§2 and closing), and Implementation Guide (§1, §3.5, §4, §9.5, §10.5, §15.5) split into shorter ones for readability.
+- **"In the wild" replaces "in a public Gist"** as the metaphor for accidental CLAUDE.md exposure. TechLead §4 and IG §5.
+- **§3.5 chat example wording.** "go thorough" → "go detailed" in the anti-pattern #8 example.
+- **§4 model list reformatted as bullets** rather than inline list.
+- **§16 worked example minor wording.** "customer name" → "customer's name" (possessive); "Customer engagement docs" → "customer engagement docs" (lowercase).
+- **Glossary intro punctuation.** Comma → semicolon per user preference.
+
+### Fixed
+- **Several typos silently corrected** during the editorial pass (these appeared in the user-edited version but were not intended): "they sometimes know facts" (not "known"), "verification posture" (not "postures"), "uploaded to Anthropic" (not "too"), "switch models mid-session" (not "models'"), "skim Sections 1, 2, and 4" (lowercase, not "Skim"), "Multi-file refactor" (singular), "many tool calls" (not "tools call"), "Quick lookup" (one word), "Email send" / "database write" (singular), "If it quotes a fact you cannot find independently" (no extra comma), "long structured data block" (no hyphen), "None of these change" (correct subject-verb agreement).
+
+### Notes
+- Filenames remain `Claude_Best_Practices_*` even though the repo is `claude-field-guide`. This is deliberate — the document titles read "Claude Best Practices" and the filenames are more searchable when downloaded standalone.
+- The User Preferences template (`templates/01-user-preferences.md`) stays personal to its author. The value of the template is showing a real person's real setup; genericizing it would gut what makes it instructive.
+- Implementation Guide page count: 60 (unchanged from v1.0.2).
+- A "House style" section was added to `CLAUDE.md` so future Claude sessions maintaining this document set follow the new visible conventions.
+
+---
+
 ## [v1.0.2] — May 2026
 
 Sync-pass fixes caught during a full repo verification.

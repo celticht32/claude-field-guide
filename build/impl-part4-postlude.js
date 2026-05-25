@@ -7,7 +7,7 @@ children.push(L.h2('8.5. Claude Code operational features — the enforcement sp
 children.push(L.p('Claude Code ships several operational features beyond skills and CLAUDE.md. They all exist to make agent behavior more reliable, but they offer different reliability guarantees. Picking the right one for a given rule is a real decision.'));
 
 children.push(L.imageWithHeight('../diagrams/png/09-enforcement-tiers.png', 580, 322));
-children.push(L.caption('Figure 9. Three enforcement tiers. Match the tier to the stakes — advisory for style, triggered for procedural fences, deterministic for the must-never-fail rules.'));
+children.push(L.caption('Figure 9 - Three enforcement tiers'));
 
 children.push(L.h3('Why this matters'));
 
@@ -31,7 +31,7 @@ children.push(L.h3('A practical mapping'));
 
 children.push(L.p('For each kind of rule your team has, the question is: which tier is appropriate?'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Rule shape', 'Recommended tier', 'Example'],
   [
     ['Style and tone preferences', 'Advisory (User Preferences)', '"Default to concise. Avoid hedging."'],
@@ -46,18 +46,17 @@ children.push(L.buildTable(
   [3400, 3000, 2960],
 ));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'Treating all rules as advisory is a common failure mode. Teams write a CLAUDE.md that says "never push to main without review," then are surprised when, in 1 of 5 sessions, Claude does exactly that. The rule belongs in a hook, not in CLAUDE.md. If the cost of one violation is high, escalate the tier.',
   'lesson'));
 
-children.push(L.callout('Watch out',
+children.push(...L.callout('Watch out',
   'Claude Code features ship fast. Specific feature behavior, file paths, and configuration shapes may have changed since this document was written. The framework — advisory, triggered, deterministic — is durable; the mechanics belong to current Anthropic documentation. Verify before relying on a specific hook event name or settings.json key.',
   'warning'));
 
-children.push(L.callout('Opinion',
+children.push(...L.callout('Opinion',
   'For organizations starting to adopt Claude Code, the three-layer model plus one or two well-chosen hooks delivers most of the value. Subagents and agent teams are powerful but operationally heavier; they reward investment after the team has a year of Claude Code experience, not on day one.',
   'opinion'));
 
-children.push(L.pageBreak());
 
 }; // end module

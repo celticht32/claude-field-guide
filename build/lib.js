@@ -44,19 +44,29 @@ function p(textOrChildren, opts = {}) {
     : [_toRun(textOrChildren)];
   return new Paragraph({
     children,
+    alignment: AlignmentType.JUSTIFIED,
     spacing: { after: 120, ...(opts.spacing || {}) },
+    widowControl: true,
     ...opts.props,
   });
 }
 
+// h1 — every major section starts on its own page. The first H1 in each
+// document forces the cover-to-content transition (cover sits alone on page 1,
+// content starts page 2). Subsequent H1s force a new page for each section.
 function h1(text) {
   return new Paragraph({
     heading: HeadingLevel.HEADING_1,
     children: [new TextRun({ text, color: COLORS.heading })],
     spacing: { before: 280, after: 200 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: COLORS.rule, space: 4 } },
+    pageBreakBefore: true,
   });
 }
+
+// h1NewPage — alias for h1() retained for backward compatibility.
+// (Originally distinct from h1; now h1 itself forces a new page, so they're equivalent.)
+const h1NewPage = h1;
 
 function h2(text) {
   return new Paragraph({
@@ -89,18 +99,14 @@ function bullet(textOrChildren, level = 0) {
     numbering: { reference: 'bullets', level },
     children,
     spacing: { after: 80 },
+    widowControl: true,
   });
 }
 
+// numbered() now produces bullets — per house style, all step lists in all
+// documents are bullets, never numbered. Existing call sites work unchanged.
 function numbered(textOrChildren, level = 0) {
-  const children = Array.isArray(textOrChildren)
-    ? textOrChildren.map(_toRun)
-    : [_toRun(textOrChildren)];
-  return new Paragraph({
-    numbering: { reference: 'numbers', level },
-    children,
-    spacing: { after: 80 },
-  });
+  return bullet(textOrChildren, level);
 }
 
 function code(text) {
@@ -138,28 +144,70 @@ function tableCell(content, opts = {}) {
 
 function buildTable(headers, rows, columnWidths) {
   const totalWidth = columnWidths.reduce((a, b) => a + b, 0);
+  // Table cell font is 9pt (size: 18 half-points) — tighter than body text (11pt)
+  // so dense tables fit comfortably and don't force callouts to split across pages.
+  const TABLE_CELL_SIZE = 18;
+  // To keep the whole table together on one page:
+  //   - cantSplit: true on every row → an individual row never breaks across a page
+  //   - keepNext: true on every cell paragraph in every row except the LAST row →
+  //     chains rows together so Word/LibreOffice will move the whole table to a
+  //     new page rather than split it between rows.
+  //   - The last row's cell paragraphs do NOT get keepNext (otherwise the table
+  //     would be glued to whatever follows it, which we don't want).
+  // If a table is too large to fit on one page (e.g. 24-row glossary), the
+  // renderer will allow splitting BETWEEN rows. There's no clean way to repeat
+  // the header on continuation pages (tableHeader caused a LibreOffice rendering
+  // bug where continuation rows were dropped).
+  const totalRows = rows.length + 1; // +1 for header
   const headerRow = new TableRow({
+    cantSplit: true,
     children: headers.map((h, i) => tableCell(
-      new Paragraph({ children: [new TextRun({ text: h, bold: true })] }),
+      new Paragraph({
+        children: [new TextRun({ text: h, bold: true, size: TABLE_CELL_SIZE })],
+        keepNext: totalRows > 1,
+      }),
       { width: columnWidths[i], fill: COLORS.tableHead }
     )),
   });
-  const bodyRows = rows.map(row => new TableRow({
-    children: row.map((cellContent, i) => tableCell(
-      typeof cellContent === 'string'
-        ? new Paragraph({ children: [new TextRun(cellContent)], spacing: { after: 0 } })
-        : cellContent,
-      { width: columnWidths[i] }
-    )),
-  }));
-  return new Table({
+  const bodyRows = rows.map((row, rowIdx) => {
+    const isLastRow = rowIdx === rows.length - 1;
+    return new TableRow({
+      cantSplit: true,
+      children: row.map((cellContent, i) => tableCell(
+        typeof cellContent === 'string'
+          ? new Paragraph({
+              children: [new TextRun({ text: cellContent, size: TABLE_CELL_SIZE })],
+              spacing: { after: 0 },
+              keepNext: !isLastRow,
+            })
+          : cellContent,
+        { width: columnWidths[i] }
+      )),
+    });
+  });
+  const table = new Table({
     width: { size: totalWidth, type: WidthType.DXA },
     columnWidths,
     rows: [headerRow, ...bodyRows],
   });
+  // Tables don't honor spacing.before on themselves the way paragraphs do, so
+  // we emit a blank paragraph before to create the visible gap. We do NOT emit
+  // a trailing spacer — the next paragraph's own spacing.before handles the
+  // gap below. Trailing spacers caused blank pages when a section ended near
+  // a page boundary and was followed by a pageBreakBefore H1.
+  // Returns ARRAY — callers spread when pushing:
+  //   children.push(...L.buildTable(headers, rows, widths));
+  const spacerBefore = new Paragraph({
+    children: [new TextRun('')],
+    spacing: { before: 120, after: 0 },
+  });
+  return [spacerBefore, table];
 }
 
 // Callout box (single-cell table with a coloured fill).
+// Returns ARRAY [spacerBefore, table, spacerAfter] — callers spread when pushing:
+//   children.push(...L.callout('Lesson learned', 'body text', 'lesson'));
+// The spacers create blank-line gaps before and after the callout box.
 function callout(label, body, type = 'lesson') {
   const colorMap = {
     lesson:    { fill: COLORS.lesson,    border: COLORS.lessonBorder,    labelText: 'Lesson learned' },
@@ -171,25 +219,33 @@ function callout(label, body, type = 'lesson') {
   const c = colorMap[type] || colorMap.note;
   const labelToUse = label || c.labelText;
 
+  // Callout body and label use the same 9pt size as table cells (for consistency
+  // with the "tables shrink" rule and to help callouts fit on the current page).
+  const CALLOUT_TEXT_SIZE = 18;
+
   const bodyParas = Array.isArray(body) ? body : [body];
   const cellChildren = [
     new Paragraph({
-      children: [new TextRun({ text: labelToUse, bold: true, color: c.border })],
+      children: [new TextRun({ text: labelToUse, bold: true, color: c.border, size: CALLOUT_TEXT_SIZE })],
       spacing: { after: 80 },
     }),
     ...bodyParas.map(b => {
       if (b instanceof Paragraph) return b;
       if (typeof b === 'string') {
-        return new Paragraph({ children: [new TextRun(b)], spacing: { after: 60 } });
+        return new Paragraph({ children: [new TextRun({ text: b, size: CALLOUT_TEXT_SIZE })], spacing: { after: 60 } });
       }
       return new Paragraph({ children: [b], spacing: { after: 60 } });
     }),
   ];
 
-  return new Table({
+  const table = new Table({
     width: { size: 9360, type: WidthType.DXA },
     columnWidths: [9360],
     rows: [new TableRow({
+      // cantSplit prevents the callout from breaking across a page boundary.
+      // If the callout would not fit on the current page, the whole box moves
+      // to the next page.
+      cantSplit: true,
       children: [new TableCell({
         borders: {
           top: { style: BorderStyle.SINGLE, size: 8, color: c.border },
@@ -204,6 +260,12 @@ function callout(label, body, type = 'lesson') {
       })],
     })],
   });
+
+  const spacerBefore = new Paragraph({
+    children: [new TextRun('')],
+    spacing: { before: 120, after: 0 },
+  });
+  return [spacerBefore, table];
 }
 
 function image(filepath, widthPx = 600) {
@@ -217,7 +279,7 @@ function image(filepath, widthPx = 600) {
       transformation: { width: widthPx, height: Math.round(widthPx * 0.6) },
     })],
     alignment: AlignmentType.CENTER,
-    spacing: { before: 120, after: 60 },
+    spacing: { before: 240, after: 60 },
   });
 }
 
@@ -230,7 +292,7 @@ function imageWithHeight(filepath, widthPx, heightPx) {
       transformation: { width: widthPx, height: heightPx },
     })],
     alignment: AlignmentType.CENTER,
-    spacing: { before: 120, after: 60 },
+    spacing: { before: 240, after: 60 },
   });
 }
 
@@ -238,7 +300,7 @@ function caption(text) {
   return new Paragraph({
     children: [new TextRun({ text, italics: true, size: 20, color: '666666' })],
     alignment: AlignmentType.CENTER,
-    spacing: { after: 200 },
+    spacing: { after: 280 },
   });
 }
 
@@ -303,7 +365,7 @@ function makeFooter(docTitle, asOfDate) {
 module.exports = {
   COLORS,
   borders,
-  p, h1, h2, h3, h4,
+  p, h1, h1NewPage, h2, h3, h4,
   bullet, numbered, code,
   bold, italic, plain, inlineCode,
   pageBreak,

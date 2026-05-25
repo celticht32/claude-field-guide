@@ -30,7 +30,7 @@ Format as a 4-5 bullet Slack post. No emoji. Direct tone.`));
 
 children.push(L.p('Sonnet returns a draft in 12 seconds. Three bullets, the right tone. Alice tweaks one sentence and ships it. Total time: about 90 seconds. Notice what she did not do: she did not introduce herself, explain that she works on the backend team, explain that the team uses Slack, explain that they avoid emoji. The User Preferences and the project instructions handled all of that.'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'In the pre-three-layer workflow, the same task would have taken Alice 3-4 turns: type a paragraph of context, type the prompt, get a draft that uses emoji and addresses "the team" formally, correct the tone, get a better draft, ship. The math compounds — multiply this saving by the dozens of similar tasks she does in a week.',
   'note'));
 
@@ -62,14 +62,14 @@ children.push(...L.code(`Need a one-page architecture brief for [Customer]. They
 multi-tenant SaaS on their own AWS account. They want to understand
 the data isolation between tenants.
 
-Use the methodology from our Customer engagement docs. Keep it under
+Use the methodology from our customer engagement docs. Keep it under
 500 words. Diagram-friendly so it can pair with a visual.`));
 
 children.push(L.p('Claude reads the project instructions (which include the methodology framework) and the project\'s knowledge files (which include the standard architecture-brief template and an example from a prior customer with names redacted). It produces a draft. Alice reviews it and notices something important: the draft contains the customer\'s real name. She catches it immediately because the anti-patterns list and the customer-data-handling skill both flagged this kind of thing.'));
 
-children.push(L.p('She corrects: "Replace the customer name with [Customer] throughout. The deliverable will be customized after final review." Claude updates. The corrected draft uses placeholders. Alice ships it through the right approval channel.'));
+children.push(L.p('She corrects: "Replace the customer\'s name with [Customer] throughout. The deliverable will be customized after final review." Claude updates. The corrected draft uses placeholders. Alice ships it through the right approval channel.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'This is the data-classification matrix in action. The matrix said "no customer-identifiable info in generated artifacts." The customer-data-handling skill encoded the rule procedurally. The anti-patterns list had taught Alice to look for it. Three reinforcing mechanisms caught a single mistake that would otherwise have shipped to a real customer. The point of the framework is not that one mechanism prevents every error — it is that several mechanisms in series catch errors that any one of them might miss.',
   'lesson'));
 
@@ -107,18 +107,17 @@ children.push(L.p('The work in Alice\'s day was not different from what she woul
 
 children.push(L.p('That is the practical case for the framework. The abstract case (the position paper, the governance, the enterprise rollout) is real and worth making. But the daily case is just: less retyping, fewer wrong turns, more time on the actual problem.'));
 
-children.push(L.callout('Opinion',
+children.push(...L.callout('Opinion',
   'Most of the productivity gains people attribute to "AI" are really productivity gains from "AI used well." The framework in this guide is not magic; it is the difference between using a powerful tool with intention and using it ad-hoc. The story above is what intentional use looks like on an ordinary day.',
   'opinion'));
 
-children.push(L.pageBreak());
 
 // ===== Appendix B: Glossary =====
 children.push(L.h1('Appendix B. Glossary'));
 
-children.push(L.p('Terms used throughout this guide, in the order a new reader is likely to encounter them.'));
+children.push(L.p('Terms used throughout this guide; in the order a new reader is likely to encounter them.'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Term', 'Definition'],
   [
     ['Three-layer model', 'The persistent-context model this guide is built on: User Preferences (universal), Projects (per domain), CLAUDE.md (per repo).'],
@@ -148,7 +147,7 @@ children.push(L.buildTable(
   [2400, 6960],
 ));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'This glossary covers the terms used in this document set. Anthropic\'s living documentation is the authoritative source for current definitions, especially for features whose specifics change between releases (hooks, subagents, agent teams). Use this glossary for the framework; use Anthropic\'s docs for the implementation details.',
   'note'));
 

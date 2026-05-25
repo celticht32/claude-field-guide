@@ -1,9 +1,9 @@
 // Part 3b2b: Section 15 (Delta from prior guide) plus close
 module.exports = function(children, L) {
 // ===== Delta from May 24 Setup Guide =====
-children.push(L.h1('15. Delta from the May 24, 2026 Setup Guide'));
+children.push(L.h1('15. Lifecycle of this document so far'));
 
-children.push(L.p('For reference: here is what changed in this Implementation Guide relative to the standalone Setup Guide produced on May 24, 2026. Most of the prior content is preserved; the additions reflect lessons learned and the broader enterprise scope.'));
+children.push(L.p('For reference: Here is a lifecycle that occurred on this document when I used Claude to assist me. This shows the additions that reflect lessons learned and the broader enterprise scope.'));
 
 children.push(L.h2('Preserved with minor edits'));
 
@@ -35,15 +35,15 @@ children.push(L.bullet([L.bold('Lessons learned callouts '), L.plain('throughout
 
 children.push(L.h2('What you should update in your existing setup'));
 
-children.push(L.p('If you have already applied the prior Setup Guide, you do not need to redo the layer setup. The templates are unchanged in spirit. What you should do:'));
+children.push(L.p('What you should do:'));
 
 children.push(L.numbered('Add the data-classification matrix (Section 5) as a team artifact, even informally — a wiki page or a doc in source control.'));
 children.push(L.numbered('Socialize the anti-patterns list (Section 6) with the team. Five minutes per person.'));
 children.push(L.numbered('When onboarding the next team member, use Section 7\'s checklist rather than ad-hoc.'));
 children.push(L.numbered('Consider whether any of your current workflows would benefit from a fence skill (Section 8). The customer-data-handling pattern is a particularly common fit.'));
-children.push(L.numbered('Bookmark Section 12 for the next time a long generation appears to time out.'));
+children.push(L.bullet('Bookmark Section 12 for the next time a long generation appears to time out.'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'The companion Leadership Summary and Technical Lead Summary are designed to be shared independently of this Implementation Guide. The Leadership Summary is appropriate to share with non-technical stakeholders to align on direction. The Technical Lead Summary is appropriate to share with peers who will own rollout in their own teams. Both reference back to this Implementation Guide for practitioner-level detail.',
   'note'));
 

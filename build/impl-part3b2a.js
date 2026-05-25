@@ -23,7 +23,7 @@ children.push(L.p('The skill pattern in §8 is a clean way to enforce these gate
 
 children.push(L.h2('Hallucination patterns and their detection'));
 
-children.push(L.buildTable(
+children.push(...L.buildTable(
   ['Pattern', 'How to detect', 'What to do'],
   [
     ['Fabricated citation or reference', 'Source cannot be found, or does not contain the claimed content', 'Discard the claim. Ask Claude to re-search and cite properly.'],
@@ -46,7 +46,7 @@ children.push(L.bullet('"I cannot read this file." (Often the file is in context
 
 children.push(L.p('The User Preferences template included with this guide has an explicit "do not underestimate your capabilities" section to head off these denials. If a denial happens anyway, push back: "you can do this, please use the file-creation tools" or "please search the web for this." The denial almost always evaporates once challenged.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'A prior version of Claude told a user "I can\'t directly create or export Word documents" and offered a copy-paste workaround. The capability denial cost a full round-trip and undermined trust before the user pushed back. After adding the capabilities reminder to User Preferences, the pattern stopped. The takeaway is broader than docx: when Claude claims a capability limit, verify the claim before accepting it.',
   'lesson'));
 
@@ -59,11 +59,10 @@ children.push(L.bullet('The fact is regulatory or compliance-related.'));
 children.push(L.bullet('The fact will be acted on, not just read.'));
 children.push(L.bullet('The fact will appear in a customer-facing or external deliverable.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'A specific pattern observed: when a model has been told "do not guess, ask clarifying questions" and the practitioner provides a complex prompt, the model sometimes still produces a large deliverable based on its best interpretation. The cost of asking is much smaller than the cost of throwing away a wrong deliverable. The mitigation is to make the rule firm and to be willing to stop and back up when the rule was not followed.',
   'lesson'));
 
-children.push(L.pageBreak());
 
 // ===== Section 12: Output truncation — the named failure mode =====
 children.push(L.h1('12. Output truncation that looks like a timeout'));
@@ -105,7 +104,7 @@ children.push(L.numbered([
   L.bold('Resume in pieces. '),
   L.plain('Ask Claude to continue from a specific point: "Continue from the line that started with X, and produce only the next 200 lines, then stop." This is more reliable than "continue where you left off," which gives Claude too much rope.'),
 ]));
-children.push(L.numbered([
+children.push(L.bullet([
   L.bold('Split the build. '),
   L.plain('If the failure happens often on the same task, the work is structurally too large for one turn. Split it into pieces deliberately: build the deliverable in chunks of obvious boundaries (sections of a document, modules of code), with each chunk in its own turn.'),
 ]));
@@ -119,15 +118,14 @@ children.push(L.bullet([L.bold('Ask for the outline first. '), L.plain('Build th
 children.push(L.bullet([L.bold('Generate document-by-document or section-by-section. '), L.plain('Especially for multi-document deliverables, treat each document as its own turn or its own chunk.')]));
 children.push(L.bullet([L.bold('For generated files, validate immediately. '), L.plain('When Claude builds a docx, pptx, or pdf, run validation right after. A validation failure points at the failure mode reliably.')]));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'This guide itself was built using the chunked-output approach after an earlier attempt failed mid-build. A single tool call to write the full Implementation Guide script truncated partway through a table cell. The file written to disk was syntactically broken JavaScript with no closing braces. It looked like a network failure or a tool timeout. It was neither — it was the output-length limit on a single turn. The fix was to split the build into three orchestrated parts (introduction + setup, governance + skills, MCP + cost + disasters + close), each well within a single-turn limit. The same script structure is the right pattern for any large deliverable: split by section, build in chunks, pack at the end.',
   'lesson'));
 
-children.push(L.callout('Watch out',
+children.push(...L.callout('Watch out',
   'This is the failure mode most commonly mistaken for a transient problem. The symptom looks like a timeout. The cause is a hard limit. Retrying without changing the approach reproduces the failure. If you ever find yourself retrying the same long generation more than twice, stop and ask whether the output was truncated rather than failed.',
   'warning'));
 
-children.push(L.pageBreak());
 
 // ===== Section 13: Troubleshooting =====
 children.push(L.h1('13. When something does not work — troubleshooting'));
@@ -182,7 +180,7 @@ children.push(L.bullet([L.bold('Validate in the viewer that matters. '), L.plain
 children.push(L.bullet([L.bold('Watch for blank-page renderings. '), L.plain('A page that renders correctly in LibreOffice but blank in Google Docs usually means a page-break / numbering / table interaction that one viewer tolerates and another does not.')]));
 children.push(L.bullet([L.bold('Apply the H3+ convention. '), L.plain('Deep headings (H3, H4, H5) sometimes render inconsistently. The User Preferences template includes a rule to render H3+ as bold sized-up normal text instead. That convention exists specifically because cross-viewer rendering for deep headings is unreliable.')]));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'This is a case where a Claude-usage rule and a workflow rule converge. As a Claude-usage rule: always tell Claude what viewer you will use to inspect the output, so it can validate against that viewer specifically. As a workflow rule: when generating documents with Claude, run them through your target viewer before considering the work done. Skipping that step has cost real time on real deliverables; checking it adds two minutes. For someone just starting with Claude, this is one of the failure modes you would not know to ask about until you hit it — which is exactly why it needs to be on the list.',
   'lesson'));
 
@@ -228,11 +226,10 @@ children.push(L.bullet('"Rewrite this one bullet to be more specific. Match the 
 
 children.push(L.p('The cost of this technique is the small overhead of extracting the relevant chunk before pasting. The gain is meaningfully better edits and the discipline of forcing yourself to identify what is actually broken — which is often the harder part of the work anyway.'));
 
-children.push(L.callout('Lesson learned',
+children.push(...L.callout('Lesson learned',
   'These three techniques look small individually. Practitioners who adopt all three at once report that the texture of their work with Claude changes — fewer dead ends, less correction churn, more first-pass acceptance. The compounding effect is real. Worth introducing to a new team member in Week 1 of the onboarding checklist (Section 7), alongside the structural setup.',
   'lesson'));
 
-children.push(L.pageBreak());
 
 // ===== Closing: package contents, rollout, caveats =====
 children.push(L.h1('14. What is in this package'));
@@ -245,7 +242,7 @@ children.push(...L.code(`claude-field-guide/
 ├── Claude_Best_Practices_Implementation_Guide.docx         ← Part 3 (this document)
 └── templates/
     ├── 01-user-preferences.md                              ← Settings → Profile (Layer 1)
-    ├── 02-project-instructions-couchbase-engineering.md    ← into "Couchbase engineering" project
+    ├── 02-project-instructions-couchbase-engineering.md    ← into "Software engineering" project
     ├── 03-project-instructions-customer-engagement.md      ← into "Customer engagement" project
     ├── 04-project-instructions-larp.md                     ← into "LARP" project (optional)
     ├── 05-claude-md-couchbase-migration-accelerator.md     ← rename to CLAUDE.md, commit
@@ -257,10 +254,10 @@ children.push(L.h2('Suggested rollout order'));
 children.push(L.p('If you want to phase this in instead of doing it all at once:'));
 
 children.push(L.numbered([L.bold('Today (5 minutes): '), L.plain('paste 01-user-preferences.md into Settings → Profile. This alone gets you the "do not guess, ask questions" rule, the licensing convention, the docx formatting rule, the "default to Sonnet, default to concise, stop when done" rules, and the capability reminders so Claude does not claim it cannot make a Word doc — all on every chat.')]));
-children.push(L.numbered([L.bold('Today (15 minutes): '), L.plain('create the Couchbase engineering project and paste in the matching instructions. Start your next Couchbase chat inside it.')]));
+children.push(L.numbered([L.bold('Today (15 minutes): '), L.plain('create the Software engineering project (or your team\'s equivalent) and paste in the matching instructions. Start your next domain-specific chat inside it.')]));
 children.push(L.numbered([L.bold('This week: '), L.plain('commit the three CLAUDE.md files to their repos. Next Claude Code session in any of them picks up the context automatically.')]));
 children.push(L.numbered([L.bold('When convenient: '), L.plain('create the Customer engagement project, and the LARP project if you want it.')]));
-children.push(L.numbered([L.bold('Within the first month: '), L.plain('walk through the data-classification matrix (Section 5) with the team, socialize the anti-patterns (Section 6), and identify the first one or two workflows worth turning into fence skills (Section 8).')]));
+children.push(L.bullet([L.bold('Within the first month: '), L.plain('walk through the data-classification matrix (Section 5) with the team, socialize the anti-patterns (Section 6), and identify the first one or two workflows worth turning into fence skills (Section 8).')]));
 
 children.push(L.h2('What is NOT covered by this package'));
 
@@ -284,18 +281,17 @@ children.push(L.h2('Caveats to know'));
 
 children.push(L.p('Three honest notes so you do not get surprised:'));
 
-children.push(L.callout('Note',
-  'The Couchbase 8.0 deltas listed in the project instructions (Hyperscale Vector indexes, Magma 128 vBuckets default, AVX2 requirement, etc.) come from past chats with the assistant, not from a fresh check of docs.couchbase.com on the day of this writing. They were accurate as of those chats. Worth a quick sanity-check before committing the project instructions, in case anything has shifted.',
+children.push(...L.callout('Note',
+  'The specific technical facts listed in the project instructions (version deltas, default settings, hardware requirements, and the like) come from past chats with the assistant, not from a fresh check of each vendor\'s documentation on the day of this writing. They were accurate as of those chats. Worth a quick sanity-check against current vendor documentation before committing the project instructions, in case anything has shifted.',
   'note'));
 
-children.push(L.callout('Note',
-  'The CLAUDE.md for cb-blob-store encodes specific landmines from your debugging history (the BlobMetadata serialization bug, the TokenAuthFilter Mockito stub). Those are real because the assistant helped you debug them — but if the underlying code has since been refactored, the notes might be obsolete. Adjust if needed.',
+children.push(...L.callout('Note',
+  'The example CLAUDE.md templates encode specific landmines from a real debugging history (serialization bugs, mocking-framework gotchas, and similar). Those are real because the assistant helped debug them — but if the underlying code has since been refactored, the notes might be obsolete. Adjust if needed.',
   'note'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'Project-instruction length is a tradeoff. Each project\'s instructions load on every chat in that project, and longer means more tokens per turn. The templates were kept under ~650 words for that reason. If you find a project\'s instructions too thin, lengthen them; if the assistant is ignoring parts, shorten and sharpen.',
   'note'));
 
-children.push(L.pageBreak());
 
 }; // end module

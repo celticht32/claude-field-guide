@@ -22,10 +22,9 @@ children.push(L.bullet([L.bold('Local / self-hosted alternatives. '), L.plain('O
 
 children.push(L.p('If your work crosses into any of these areas, this guide is still a useful foundation — but you will need to bring additional documentation for the specific topic.'));
 
-children.push(L.callout('Note',
+children.push(...L.callout('Note',
   'The decision to keep this paper opinionated and narrow is itself a position. A 200-page comprehensive reference would cover all of the above and be read by nobody. A 50-page focused document gets read.',
   'note'));
 
-children.push(L.pageBreak());
 
 }; // end module

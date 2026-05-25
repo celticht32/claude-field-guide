@@ -92,6 +92,16 @@ The papers were written to read like a person, not a model. Specific habits to p
 
 If a Claude session producing edits drifts into AI-flavored prose (bullets for everything, "in conclusion" wrap-ups, "let's explore", "delve"), the edit is wrong even if the content is right. Rewrite.
 
+## House style — visible formatting conventions
+
+These are the visible style choices the documents follow. New content should match them.
+
+- **Body text is justified.** The `lib.js` `p()` helper applies `AlignmentType.JUSTIFIED` by default. Headings, captions, and callout headers stay left-aligned.
+- **Anti-patterns are unnumbered.** §6 uses bold headings without "1.", "2." prefixes. Same for the onboarding steps in §7, the measurement signals in §10.5, and the position arguments in Appendix A. Cross-references use names, not numbers ("the 'Stacking corrections' anti-pattern," not "anti-pattern #9").
+- **Figure 7 still has numbers inside it.** The diagram labels its six items 1-6 for legibility; the surrounding prose has no numbers. This is intentional, not inconsistent.
+- **Paragraph splits over comma-spliced compound sentences.** When in doubt between one long paragraph and two shorter ones, prefer two. The User reading this on a phone benefits from short paragraphs.
+- **H3+ rendered as bold sized-up normal text.** Per the User Preferences template; the docx Heading 3 style is not used directly.
+
 ## Anti-patterns when working in this repo
 
 - **Don't regenerate from scratch.** Always edit the existing build files. The structural choices in the part-file split are deliberate.
