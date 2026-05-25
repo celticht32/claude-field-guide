@@ -8,13 +8,13 @@ This repo holds a three-document white paper on Claude best practices for enterp
 - **`templates/`** — seven Markdown templates referenced by the docs (User Preferences, Project instructions for three example projects, CLAUDE.md examples for three example repos). These are meant to be copy-pasted into Claude surfaces.
 - **`diagrams/svg/`** — source SVG for the 9 figures used in the docs.
 - **`diagrams/png/`** — rasterized PNGs, embedded in the docx files at build time.
-- **`build/`** — Node.js scripts that produce the three docx files. The Implementation Guide is built in 16 part files that an orchestrator stitches together (see "Why the build is chunked" below).
+- **`build/`** — Node.js scripts that produce the three docx files. The Implementation Guide is built in 15 part files that an orchestrator stitches together (see "Why the build is chunked" below).
 
 ## The three documents and how they relate
 
 1. **Leadership Summary** — exec audience, neutral third person, 9 pages. The "why standardize" argument. References the other two by section anchor only (no hyperlinks).
-2. **Technical Lead Summary** — peer-of-the-lead audience, second person, 20 pages. The decisions a lead has to make: model defaults, data classification, skills vs. hooks. References the Implementation Guide for the how-to.
-3. **Implementation Guide** — practitioner audience, second person, 57 pages. The full how-to. Sections 1 through 16, plus Appendices A (comparison to other public guidance) and B (glossary).
+2. **Technical Lead Summary** — peer-of-the-lead audience, second person, 18 pages. The decisions a lead has to make: model defaults, data classification, skills vs. hooks. References the Implementation Guide for the how-to.
+3. **Implementation Guide** — practitioner audience, second person, 59 pages. The full how-to. Sections 1 through 16, plus Appendices A (comparison to other public guidance) and B (glossary).
 
 All three carry an "As of [month year]" footer. They version together — updating only one creates drift in the cross-references.
 
@@ -54,7 +54,7 @@ When a structural change is warranted — a new feature changes the calculus, a 
 
 The Implementation Guide is large enough that a single tool call to write the full build script will hit output-length limits and truncate mid-file. This was hit during the initial production of this paper (it is the subject of §12 of the Implementation Guide). The fix is the chunked-build pattern this repo uses.
 
-`build/build-impl.js` is the orchestrator. It requires 16 part files (`impl-part1a.js` through `impl-part7-end.js`) in a specific order to produce the correct section sequence. **Do not consolidate the parts back into one file** even if it looks simpler — the consolidation is exactly what fails.
+`build/build-impl.js` is the orchestrator. It requires 15 part files (`impl-part1a.js` through `impl-part7-end.js`) in a specific order to produce the correct section sequence. **Do not consolidate the parts back into one file** even if it looks simpler — the consolidation is exactly what fails.
 
 When adding new sections, follow the existing pattern: create a new `impl-part-N.js` file, export a function that takes `(children, L)` and appends the new content, and require it from the orchestrator at the correct structural position.
 
@@ -70,7 +70,7 @@ node build-techlead.js         # writes Claude_Best_Practices_Technical_Lead_Sum
 node build-impl.js             # writes Claude_Best_Practices_Implementation_Guide.docx
 ```
 
-After rebuild, validate each docx and convert to PDF as a final check. The Implementation Guide should land at ~57 pages; significantly different page counts mean something structural changed.
+After rebuild, validate each docx and convert to PDF as a final check. The Implementation Guide should land at ~59 pages; significantly different page counts mean something structural changed.
 
 ## The seven templates
 
@@ -94,12 +94,29 @@ If a Claude session producing edits drifts into AI-flavored prose (bullets for e
 
 ## House style — visible formatting conventions
 
-These are the visible style choices the documents follow. New content should match them.
+These are the visible style choices the documents follow. New content should match them. Most are enforced automatically by `lib.js`; a few are conventions a contributor needs to follow manually.
 
-- **Body text is justified.** The `lib.js` `p()` helper applies `AlignmentType.JUSTIFIED` by default. Headings, captions, and callout headers stay left-aligned.
-- **Anti-patterns are unnumbered.** §6 uses bold headings without "1.", "2." prefixes. Same for the onboarding steps in §7, the measurement signals in §10.5, and the position arguments in Appendix A. Cross-references use names, not numbers ("the 'Stacking corrections' anti-pattern," not "anti-pattern #9").
+### Enforced by `lib.js` (automatic)
+
+- **Body text is justified.** The `p()` helper applies `AlignmentType.JUSTIFIED` by default. Headings, captions, and callout labels stay left-aligned.
+- **All step lists are bullets, never numbered.** `numbered()` is a thin wrapper that calls through to `bullet()`. Existing `L.numbered(...)` call sites work unchanged but produce bullets.
+- **Every major section (H1) starts on a new page.** The `h1()` helper sets `pageBreakBefore: true`. `h1NewPage()` is retained as an alias for backward compatibility.
+- **Cover page sits alone on page 1.** Achieved by the first H1's `pageBreakBefore`: cover paragraphs occupy page 1, the first H1 ("1. ...") forces page 2.
+- **Tables and callouts have a blank-line gap before them.** Both helpers return arrays `[spacerBefore, table]` and callers spread (`children.push(...L.callout(...))`).
+- **Diagrams have a blank-line gap before the image and after the caption.** Image + caption render as a unit with visible space on both sides. The `image()` and `imageWithHeight()` helpers set `spacing.before: 240`; the `caption()` helper sets `spacing.after: 280`.
+- **Table cell font is 9pt** (18 half-points), tighter than the 11pt body default. Lets dense tables fit comfortably and helps callouts fit on the current page.
+- **Callout font is 9pt** for body and label, same rationale as tables.
+- **Callouts never break across pages.** The callout table row has `cantSplit: true`. If a callout doesn't fit on the current page, the whole box moves to the next.
+- **Data tables stay together when they fit.** Every row has `cantSplit: true` (prevents row-internal splits) and every cell paragraph except in the last row has `keepNext: true` (chains the table together). Tables physically too large for one page (like the 24-row Glossary) still split, but only at row boundaries.
+- **Widow/orphan control on body paragraphs and bullets.** Prevents 1–2 line orphans across page boundaries.
+
+### Conventions (manual)
+
+- **Anti-patterns are unnumbered.** §6 of the Implementation Guide uses bold headings without "1.", "2." prefixes. Same for the onboarding step headings in §7, the measurement signals in §10.5, and the position arguments in Appendix A. Cross-references use names, not numbers ("the 'Stacking corrections' anti-pattern," not "anti-pattern #9").
 - **Figure 7 still has numbers inside it.** The diagram labels its six items 1-6 for legibility; the surrounding prose has no numbers. This is intentional, not inconsistent.
-- **Paragraph splits over comma-spliced compound sentences.** When in doubt between one long paragraph and two shorter ones, prefer two. The User reading this on a phone benefits from short paragraphs.
+- **Figure captions are reference labels only.** Format: "Figure N - Brief title". Captions never duplicate or describe what the diagram already shows. Example: "Figure 3 - Decision tree" (not "Figure 3. The decision tree where the first question is..."). The one exception is when the caption carries a forward reference to content outside the diagram (e.g., "Figure 7 - Six common anti-patterns (four more discussed below)").
+- **Paragraph splits over comma-spliced compound sentences.** When in doubt between one long paragraph and two shorter ones, prefer two.
+- **How: and Why: paragraphs are combined.** In §7 of the Implementation Guide, each onboarding item has a single paragraph with bold inline labels: `**How:** [explanation] **Why:** [reasoning]`. They are not separate paragraphs (that caused orphan-paragraph layout issues).
 - **H3+ rendered as bold sized-up normal text.** Per the User Preferences template; the docx Heading 3 style is not used directly.
 
 ## Anti-patterns when working in this repo
@@ -115,10 +132,11 @@ These are the visible style choices the documents follow. New content should mat
 1. All three docx files build without error.
 2. All three docx files validate (`python3 /mnt/skills/public/docx/scripts/office/validate.py`).
 3. All three convert to PDF cleanly and render without blank pages.
-4. Page counts are roughly: Leadership 9, Technical Lead 20, Implementation Guide 57. Significant drift means something structural changed.
+4. Page counts are roughly: Leadership 9, Technical Lead 18, Implementation Guide 59. Significant drift means something structural changed.
 5. CHANGELOG.md has a new entry.
 6. The "As of" date on any modified document advances.
 7. Cross-references (section numbers, figure numbers) still resolve.
+8. No data table splits unexpectedly across pages (run the audit: render to PDF, check that any table appearing at a page boundary either fits entirely on one side or is the Glossary, which legitimately spans pages).
 
 ## On contributors
 
