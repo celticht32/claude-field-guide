@@ -3,22 +3,22 @@ module.exports = function(children, L) {
 // ===== Section 10: Cost & usage =====
 children.push(L.h1('10. Cost and usage governance'));
 
-children.push(L.p('Subscription plans bundle token cost into a fixed monthly cost. What varies with usage is the message quota, which scales with the model: Opus burns quota faster than Sonnet, which burns it faster than Haiku.'));
+children.push(L.p('Subscription plans bundle token cost into a fixed monthly cost. What varies with usage is the message quota, which scales with the tier: the heavyweight burns quota faster than the balanced default, which burns it faster than the lightweight.'));
 
 children.push(L.p([
-  L.italic('Plan tier names and pricing verified May 2026. Specific numbers change periodically; verify before relying.'),
+  L.italic('Plan tier names are relatively stable; the exact prices drift. The structure below is the durable part. Current prices, verified against Anthropic documentation, live in the dated field-notes companion — verify there or at the pricing page before relying on a number.'),
 ]));
 
 children.push(L.h2('Plan tiers and what they include'));
 
 children.push(...L.buildTable(
-  ['Plan', 'Price (typical)', 'Best for'],
+  ['Plan', 'Relative price', 'Best for'],
   [
-    ['Free', '$0', 'Trying Claude, occasional casual use'],
-    ['Pro', '$20/month ($17/yr)', 'Individual professional use, occasional Claude Code'],
-    ['Max (5x)', '$100/month', 'Daily-driver Claude Code use, heavier workflows'],
-    ['Max (20x)', '$200/month', 'Heavy agentic use, multiple parallel sessions'],
-    ['Team', '~$25–30/seat standard; ~$100–150/seat premium', 'Small teams (~5+ members) sharing projects'],
+    ['Free', 'None', 'Trying Claude, occasional casual use'],
+    ['Pro', 'Entry', 'Individual professional use, occasional Claude Code'],
+    ['Max (mid)', 'Several times Pro', 'Daily-driver Claude Code use, heavier workflows'],
+    ['Max (top)', 'Highest individual', 'Heavy agentic use, multiple parallel sessions'],
+    ['Team', 'Per-seat, standard and premium bands', 'Small teams sharing projects'],
     ['Enterprise', 'Custom', 'Regulated industries, large deployments, SSO, audit, compliance controls'],
   ],
   [1800, 2700, 4860],
@@ -27,7 +27,7 @@ children.push(...L.buildTable(
 children.push(L.h2('Governance recommendations'));
 
 children.push(L.bullet([L.bold('Match plan to usage. '), L.plain('Pro is appropriate for occasional Claude Code use. Max becomes worthwhile when Claude Code is a daily-driver tool. Team adds shared projects and admin features for groups; Enterprise adds the security, audit, and procurement features regulated industries need.')]));
-children.push(L.bullet([L.bold('Default to the right model. '), L.plain('See §4. Defaulting to Sonnet rather than Opus is the single largest lever on quota burn.')]));
+children.push(L.bullet([L.bold('Default to the right tier. '), L.plain('See §4. Defaulting to the balanced tier rather than the heavyweight is the single largest lever on quota burn.')]));
 children.push(L.bullet([L.bold('Watch for repeated-context inflation. '), L.plain('A user who types a 500-word preamble into every chat is paying for that preamble in tokens (on the API) or quota (on a subscription). The three-layer model eliminates this cost — User Preferences alone may pay for itself within a week.')]));
 children.push(L.bullet([L.bold('Audit periodically. '), L.plain('Once a quarter, look at which model team members are defaulting to, what their average session length looks like, and where quota is being burned. Adjust the team\'s defaults if patterns are off.')]));
 

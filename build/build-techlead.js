@@ -3,7 +3,7 @@ const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, AlignmentType, PageBreak, HeadingLevel } = require('docx');
 const L = require('./lib');
 
-const AS_OF = 'May 2026';
+const AS_OF = 'September 2026';
 const DOC_TITLE = 'Claude Best Practices — Technical Lead Summary';
 const children = [];
 
@@ -48,7 +48,7 @@ children.push(L.p('Your job, reading this document, is to make a handful of deci
 children.push(L.h2('What you will decide here'));
 
 children.push(L.bullet([L.bold('How wide to draw the persistent-context net. '), L.plain('Three layers, or fewer if the organization is small? Per-team policies or organization-wide ones?')]));
-children.push(L.bullet([L.bold('Which model is the default. '), L.plain('Sonnet 4.6 is the documented default; this section gives the concrete signals for when to deviate.')]));
+children.push(L.bullet([L.bold('Which tier is the default. '), L.plain('The balanced-default tier is the documented default; this section gives the concrete signals for when to deviate up or down.')]));
 children.push(L.bullet([L.bold('Where data may live, and where it may not. '), L.plain('The data-classification matrix needs to be approved at the lead level before the team is asked to use it.')]));
 children.push(L.bullet([L.bold('What gets enforced as a skill versus what gets documented as guidance. '), L.plain('The fence pattern is powerful but adds maintenance overhead. The choice of which workflows to fence belongs at the lead level.')]));
 children.push(L.bullet([L.bold('What the on-ramp looks like for a new team member. '), L.plain('The onboarding checklist needs to be calibrated to the team\'s skill level and the existing tooling.')]));
@@ -74,12 +74,12 @@ children.push(...L.buildTable(
     ['User Preferences', 'claude.ai account profile field', 'Synced to Anthropic, follows the account across devices', 'Per-user only; not shared with team'],
     ['Project instructions', 'claude.ai project workspace', 'Synced to Anthropic, scoped to the project', 'Visible to project members on Team/Enterprise plans'],
     ['Project knowledge files', 'claude.ai project workspace, file uploads', 'Synced to Anthropic, scoped to the project', 'Visible to project members on Team/Enterprise plans'],
-    ['CLAUDE.md', 'A file at the root of a git repository', 'In source control', 'Visible to anyone with repo access'],
+    ['Project-root config (e.g. CLAUDE.md)', 'A file at the root of a project or working location (a repository, a project folder, a synced workspace)', 'Wherever that location is stored (source control, a synced drive, local disk)', 'Visible to anyone with access to that location'],
   ],
   [1800, 2880, 2600, 2080],
 ));
 
-children.push(L.p('Note the second-order implication: the data-classification matrix derives directly from this table. CLAUDE.md is in your repo, so it is read by everyone with read access to that repo. If the repo is on public GitHub, that means the world. User Preferences are personal to the account holder, but they are still uploaded to Anthropic. None of these layers is appropriate for secrets, regulated data, or customer-identifiable information.'));
+children.push(L.p('Note the second-order implication: the data-classification matrix derives directly from this table. Project-root config lives wherever the project lives, so it is readable by everyone with access to that location. If the project is a public repository, that means the world. User Preferences are personal to the account holder, but they are still uploaded to Anthropic. None of these layers is appropriate for secrets, regulated data, or customer-identifiable information.'));
 
 children.push(L.h2('The decision tree for placing context'));
 
@@ -93,32 +93,33 @@ children.push(L.caption('Figure 3 - Surface-load map'));
 
 children.push(L.p('The asymmetry in Figure 3 is the most common source of confusion when teams first adopt the model. The mental model that makes it stick:'));
 
-children.push(L.p('Persistent context lives on the surface that loaded it.'));
+children.push(L.p('Persistent context lives in a location, and a surface applies it if it can reach that location.'));
 
-children.push(L.p('claude.ai and Claude Desktop share an account-level surface (so they share Projects). Claude Code lives in the filesystem of your laptop (so it reads CLAUDE.md). The User Preferences layer is the only one that crosses every surface because it is account-level and surface-agnostic.'));
+children.push(L.p('By default, claude.ai and the desktop app share an account-level surface (so they share Projects), and Claude Code works in the filesystem (so it reads a CLAUDE.md at a repo root). User Preferences cross every surface because they are account-level. But "by default" is the key phrase: a connector changes what a surface can reach. With the Google Drive connector, a claude.ai session can read a project-root config file placed at a Drive root — so the same durable-config pattern that Claude Code uses in a repo works in the web app over a connected drive. The durable rule is not which surface owns which file; it is that a surface applies a layer only when it can reach where that layer lives.'));
 
 children.push(...L.callout('Lesson learned',
-  'Teams that adopt this model frequently encounter the failure mode "I edited the project instructions and Claude Code still doesn\'t know about them." Claude Code is not part of claude.ai. Project context for Claude Code lives in CLAUDE.md, not in a project. This is documented in Section 3.5 of the Implementation Guide.',
+  'A common failure mode: "I edited the project instructions and another surface does not know about them." The rule is that a surface applies a layer only if it can reach where that layer lives. A claude.ai Project is stored in the claude.ai workspace; a surface that is not working inside that Project (for example a Claude Code session with no connector to it) will not see it. The reverse is changing: with a connector — such as Google Drive — a claude.ai session can reach a project-root config file the same way Claude Code reaches a CLAUDE.md in a repo. Put durable context where the surfaces you use can reach it. This is discussed in Section 3.5 of the Implementation Guide.',
   'lesson'));
 
 
 // ===== Section 3: Model selection =====
 children.push(L.h1('3. Model selection — when to use what'));
 
-children.push(L.p('The model lineup as of May 2026 is three tiers. The pricing relationship is roughly 5:3:1 across them. The capability gap between Sonnet and Opus is much smaller than the price gap; Haiku is materially less capable than either but materially faster and cheaper.'));
+children.push(L.p('The model lineup spans several tiers. Moving up a tier buys more capability at a higher per-token cost, and the capability gap between adjacent tiers on ordinary knowledge work is usually smaller than the price gap. The lightweight tier is materially less capable than the middle tiers but materially faster and cheaper. The specific model names and prices move with each Anthropic release; the current values live in the dated field-notes companion, which is the one file to re-check when the lineup shifts. This section describes the tiers by role so the guidance holds across releases.'));
 
 children.push(...L.buildTable(
-  ['Model', 'Context', 'Price (in / out per Mtok)', 'Best at'],
+  ['Tier', 'Relative cost', 'Best at'],
   [
-    ['Claude Opus 4.7', '1M tokens', '$5 / $25', 'Hardest reasoning, long agentic Claude Code sessions, multi-file refactoring'],
-    ['Claude Sonnet 4.6', '1M tokens', '$3 / $15', 'The default for the vast majority of professional work'],
-    ['Claude Haiku 4.5', '200K tokens', '$1 / $5', 'High-volume short tasks, classification, routing, latency-sensitive workflows'],
+    ['Frontier', 'Highest', 'The hardest reasoning and highest-stakes work, where a capability edge is worth a premium'],
+    ['Flagship heavyweight', 'High', 'Hard reasoning, long agentic coding sessions, multi-file refactoring, sustained multi-step work'],
+    ['Balanced default', 'Medium', 'The default for the vast majority of professional work'],
+    ['High-volume lightweight', 'Lowest', 'High-volume short tasks, classification, routing, latency-sensitive workflows'],
   ],
-  [2200, 1700, 2280, 3180],
+  [2600, 1800, 4960],
 ));
 
 children.push(L.p([
-  L.italic('Pricing and model availability verified against current Anthropic-related publications, May 2026. Re-verify before relying on specific numbers more than a few months from the "As of" date.'),
+  L.italic('Model names, context windows, and prices are the fast-moving facts in this space and are deliberately kept out of this table. The current values, verified against Anthropic documentation, live in the dated field-notes companion. Re-check that file when the lineup changes.'),
 ]));
 
 children.push(L.h2('The decision tree, with concrete signals'));
@@ -128,34 +129,34 @@ children.push(L.caption('Figure 4 - Model-selection decision tree'));
 
 children.push(L.h2('Concrete scenarios, mapped to model'));
 
-children.push(L.p('Generic guidance ("use Sonnet for most things") is not specific enough to be useful in practice. Here is a more concrete mapping based on the kinds of work technical teams actually do:'));
+children.push(L.p('Generic guidance ("use the default tier for most things") is not specific enough to be useful in practice. Here is a more concrete mapping based on the kinds of work technical teams actually do:'));
 
 children.push(...L.buildTable(
-  ['Scenario', 'Recommended model', 'Why'],
+  ['Scenario', 'Recommended tier', 'Why'],
   [
-    ['Drafting a status update, summary, or short doc', 'Sonnet 4.6', 'Sonnet is fast, capable, and the cost is irrelevant on a subscription'],
-    ['Implementing a feature in a known codebase', 'Sonnet 4.6', 'Routine coding is in Sonnet\'s sweet spot'],
-    ['Multi-file refactor across an unfamiliar codebase', 'Opus 4.7', 'The reasoning load is high; Opus holds more state coherently'],
-    ['Debugging a non-obvious bug with subtle root cause', 'Opus 4.7', 'The reasoning quality difference is most visible on subtle problems'],
-    ['Long agentic Claude Code session (many tool calls in sequence)', 'Opus 4.7', 'Sustained reasoning over many steps is where Opus pulls ahead'],
-    ['Architecture review or design discussion', 'Opus 4.7', 'Hard reasoning, multi-constraint trade-offs'],
-    ['Generating thousands of short summaries', 'Haiku 4.5', 'Cost and latency dominate; quality difference is rarely worth 3–5x cost'],
-    ['Classifying or routing inbound items at scale', 'Haiku 4.5', 'Short, well-defined task; Haiku is built for this'],
-    ['Quick lookup, "what does this acronym mean"', 'Haiku 4.5 or Sonnet 4.6', 'Either works; Haiku is faster'],
-    ['Tutorial-style explanation of a concept', 'Sonnet 4.6', 'Quality matters but not at Opus levels'],
-    ['Reviewing a long PDF or document', 'Sonnet 4.6', 'Long-context handling is now equivalent on Opus and Sonnet'],
-    ['Writing tests for known code', 'Sonnet 4.6', 'Routine'],
-    ['Reading and summarizing your past chat history', 'Sonnet 4.6', 'Capable enough; the work is largely retrieval'],
+    ['Drafting a status update, summary, or short doc', 'Balanced default', 'Fast, capable, and the cost is irrelevant on a subscription'],
+    ['Implementing a feature in a known codebase', 'Balanced default', "Routine coding is in the default tier's sweet spot"],
+    ['Multi-file refactor across an unfamiliar codebase', 'Flagship heavyweight', 'The reasoning load is high; the heavyweight holds more state coherently'],
+    ['Debugging a non-obvious bug with subtle root cause', 'Flagship heavyweight', 'The reasoning-quality difference is most visible on subtle problems'],
+    ['Long agentic coding session (many tool calls in sequence)', 'Flagship heavyweight', 'Sustained reasoning over many steps is where the heavyweight pulls ahead'],
+    ['Architecture review or design discussion', 'Flagship heavyweight or frontier', 'Hard reasoning, multi-constraint trade-offs'],
+    ['Generating thousands of short summaries', 'High-volume lightweight', 'Cost and latency dominate; the quality difference is rarely worth several times the cost'],
+    ['Classifying or routing inbound items at scale', 'High-volume lightweight', 'Short, well-defined task; the lightweight tier is built for this'],
+    ['Quick lookup, "what does this acronym mean"', 'Lightweight or default', 'Either works; the lightweight is faster'],
+    ['Tutorial-style explanation of a concept', 'Balanced default', 'Quality matters but not at heavyweight levels'],
+    ['Reviewing a long PDF or document', 'Balanced default', 'Long-context handling is equivalent across the middle and upper tiers'],
+    ['Writing tests for known code', 'Balanced default', 'Routine'],
+    ['Reading and summarizing your past chat history', 'Balanced default', 'Capable enough; the work is largely retrieval'],
   ],
   [3800, 1980, 3580],
 ));
 
 children.push(...L.callout('Contested recommendation',
-  'A meaningful number of public sources recommend defaulting to Opus on the grounds that "the cost difference is small in absolute terms and the quality difference is real." This document disagrees. On a subscription plan, the message-quota cost of Opus is real (Opus burns the quota faster), and on the API the 1.67x cost gap accumulates fast at scale. Sonnet is the right default for organizations; reach for Opus when the work visibly needs it, not as the starting position.',
+  'There is a real decision here, and it is yours to make because you know your own work. The axis is cost against capability. Moving up a tier buys more capability at a higher cost, in subscription quota burn and in per-token spend across a team; the capability gain is largest on hard reasoning and long agentic sessions and smallest on routine knowledge work. Anthropic\'s own guidance is to start with the heavyweight tier. This paper\'s suggestion, for an organization standardizing across many people, leans the other way: make the balanced-default tier the standing default for cost-at-scale reasons, and reach up a tier when a task visibly needs it. Both are defensible. The signals that should decide it for you: how reasoning-heavy your typical work is, whether you are on a fixed subscription or metered API, and how many people inherit the default. An individual or a small reasoning-heavy team may rightly default higher; that is a legitimate calibration, not a departure from the framework. The point is to choose deliberately rather than drift.',
   'contested'));
 
 children.push(...L.callout('Lesson learned',
-  'When you switch models mid-session, the new model picks up the existing conversation, but it does not necessarily reproduce the prior model\'s reasoning style. If a Sonnet session has been working well, switching to Opus partway through usually changes the texture of responses noticeably. This is not a bug — it is the model swap doing what you asked. The lesson: switch at chat boundaries when possible.',
+  'When you switch tiers mid-session, the new model picks up the existing conversation but does not necessarily reproduce the prior model\'s reasoning style. If a session on one tier has been working well, switching to a higher tier partway through usually changes the texture of responses noticeably. This is not a bug; it is the model swap doing what you asked. The lesson: switch at chat boundaries when possible.',
   'lesson'));
 
 
@@ -308,7 +309,7 @@ children.push(L.bullet('Identify any new anti-patterns observed and add them to 
 // ===== Section 9: Cost and usage governance =====
 children.push(L.h1('9. Cost and usage governance'));
 
-children.push(L.p('Subscription plans (Pro at $20/month, Max at $100 or $200/month, Team at standard or premium seats, Enterprise at custom pricing) bundle token cost into a fixed monthly cost. What varies with usage is the message quota, which scales with the model: Opus burns quota faster than Sonnet, which burns it faster than Haiku.'));
+children.push(L.p('Subscription plans (an entry individual plan, mid and top individual plans at several times the entry price, per-seat Team standard and premium bands, and custom Enterprise pricing) bundle token cost into a fixed monthly cost. What varies with usage is the message quota, which scales with the tier: the heavyweight burns quota faster than the balanced default, which burns it faster than the lightweight. Current plan prices are in the dated field-notes companion.'));
 
 children.push(L.p([
   L.italic('Plan structure verified May 2026. Specific pricing changes periodically; verify before relying on numbers more than a few months from the "As of" date.'),
@@ -319,7 +320,7 @@ children.push(L.h2('What costs what'));
 children.push(...L.buildTable(
   ['Surface', 'Cost mechanic', 'What to watch'],
   [
-    ['claude.ai (Pro, Max, Team, Enterprise)', 'Fixed monthly subscription. Per-token cost is bundled. Usage limited by 5-hour message-window quotas.', 'Quota burn rate. Opus-heavy users hit quotas faster than Sonnet-default users.'],
+    ['claude.ai (Pro, Max, Team, Enterprise)', 'Fixed monthly subscription. Per-token cost is bundled. Usage limited by rolling message-window quotas.', 'Quota burn rate. Heavyweight-tier-heavy users hit quotas faster than balanced-default users.'],
     ['Claude Code on subscription', 'Same subscription, but tool-heavy sessions consume the quota fast.', 'Long agentic sessions can exhaust a 5-hour quota in less than 5 hours.'],
     ['Claude API (direct)', 'Per-token pricing. $1/$5, $3/$15, or $5/$25 per million tokens depending on model.', 'Output tokens cost 5x input tokens. Long outputs are expensive.'],
   ],
@@ -329,7 +330,7 @@ children.push(...L.buildTable(
 children.push(L.h2('Governance recommendations'));
 
 children.push(L.bullet([L.bold('Match plan to usage. '), L.plain('Pro is appropriate for occasional Claude Code use. Max becomes worthwhile when Claude Code is a daily-driver tool. Team adds shared projects and admin features for groups; Enterprise adds the security, audit, and procurement features regulated industries need.')]));
-children.push(L.bullet([L.bold('Default to the right model. '), L.plain('See §3. Defaulting to Sonnet rather than Opus is the single largest lever on quota burn.')]));
+children.push(L.bullet([L.bold('Default to the right tier. '), L.plain('See §3. Defaulting to the balanced tier rather than the heavyweight is the single largest lever on quota burn.')]));
 children.push(L.bullet([L.bold('Watch for repeated-context inflation. '), L.plain('A user who types a 500-word preamble into every chat is paying for that preamble in tokens (on the API) or quota (on a subscription). The three-layer model eliminates this cost — Users Preferences alone may pay for itself within a week.')]));
 children.push(L.bullet([L.bold('Audit periodically. '), L.plain('Once a quarter, look at which model team members are defaulting to, what their average session length looks like, and where quota is being burned. Adjust the team\'s defaults if patterns are off.')]));
 
@@ -376,7 +377,7 @@ children.push(L.bullet('Hand the Implementation Guide to the practitioner who wi
 children.push(L.p('The Implementation Guide is structured as both a how-to and a reference. The reading order it expects: read Sections 1–4 linearly to get the templates set up and the layer model in place, then dip into the remaining sections as the team encounters the problems they cover.'));
 
 children.push(...L.callout('Note',
-  'Where this document and the Implementation Guide make recommendations that conflict with public guidance you have seen elsewhere (the Opus-default question, the skills-as-fences framing, the strictness of the data-classification matrix), this document set is the authoritative version for your team. The Leadership Summary explains why standardizing matters; this document explains what to standardize on; the Implementation Guide explains how.',
+  'Where this document and the Implementation Guide make recommendations that conflict with public guidance you have seen elsewhere (the tier-default question, the skills-as-fences framing, the strictness of the data-classification matrix), this document set is the authoritative version for your team. The Leadership Summary explains why standardizing matters; this document explains what to standardize on; the Implementation Guide explains how.',
   'note'));
 
 // ===== Build =====

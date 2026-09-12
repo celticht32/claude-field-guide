@@ -5,17 +5,17 @@ children.push(L.h1('Appendix A. Comparison to other guidance'));
 
 children.push(L.p('This guide takes positions that disagree with prevailing public guidance in several places. The "contested recommendation" callouts mark each one inline; this appendix collects them in one place for the reader who wants to compare positions directly.'));
 
-children.push(L.h2('Sonnet as the default, not Opus'));
+children.push(L.h2('Tier default: show the work, let the reader decide'));
 
-children.push(L.p('Many publications recommend defaulting to Opus on the argument that the cost difference is small and the quality difference is real. The argument has merit on the API side, where every 1.67x multiplier compounds, but it is even more pointed inside subscription plans, where Opus burns the message quota faster.'));
+children.push(L.p('Many publications — and Anthropic\'s own guidance — recommend starting with the heavyweight tier, on the argument that the cost difference is small and the quality difference is real. That argument has merit, especially for reasoning-heavy work. The counterweight is cost at scale: on the API a per-token multiplier compounds, and inside subscription plans the heavyweight burns the message quota faster.'));
 
-children.push(L.p('This guide\'s position: Sonnet is the default; Opus is the escalation. The signals for when to escalate are concrete (Section 4). Defaulting to Opus across the board is paying for capability you usually do not use. '));
+children.push(L.p('This guide\'s suggestion, for an organization standardizing across many people: make the balanced-default tier the standing default and treat the heavyweight as the escalation, with concrete escalation signals (Section 4). But this is a suggestion, not a mandate — you know your own work. Here is the work, here are the tiers and their relative cost; the decision is yours.'));
 
-children.push(L.p('The position is contested. A team that does very hard work most of the time (architecture, multi-file refactors, novel debugging) may find Opus pays for itself. The signals in Section 4 help you decide.'));
+children.push(L.p('The position is contested, deliberately. A person or team doing very hard work most of the time (architecture, multi-file refactors, novel debugging) may find the heavyweight tier pays for itself and should default there — a legitimate calibration, not a departure from the framework. The signals in Section 4 help you decide. The point is to choose deliberately rather than drift.'));
 
 children.push(L.p([
   L.italic('Note on plan defaults: '),
-  L.plain('As of April 2026, Anthropic\'s plan-level defaults align Opus 4.7 with Max, Team Premium, and Enterprise; Sonnet 4.6 remains the default on Pro and Team Standard. This guide\'s recommendation is to follow the plan default and escalate or downgrade per-task using the signals in Section 4 — the plan default is roughly right for the typical user of that tier.'),
+  L.plain('Anthropic\'s plan-level defaults align the heavyweight tier with the upper plans (Max, Team Premium, Enterprise) and the balanced-default tier with the entry plans (Pro, Team Standard); the exact mapping and model names are in the dated field-notes companion. This guide\'s recommendation is to follow the plan default and escalate or downgrade per-task using the signals in Section 4 — the plan default is roughly right for the typical user of that tier.'),
 ]));
 
 children.push(L.h2('Skills as fences, not just productivity tools'));

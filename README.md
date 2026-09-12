@@ -20,10 +20,10 @@ The implementation is a three-layer model — User Preferences, Projects, repo-l
 
 ## What's in this repo
 
-- **`docs/`** — the three .docx files. The current published version.
+- **`docs/`** — the four .docx files (the three-document argument set plus the Power Prompts quick-reference addendum). The current published version.
 - **`templates/`** — seven Markdown templates referenced throughout the Implementation Guide. Copy-paste into your Claude surfaces and adapt.
 - **`diagrams/svg/`** and **`diagrams/png/`** — source and rendered figures.
-- **`build/`** — Node.js scripts that produce the three .docx files. Mostly useful if you want to verify reproducibility.
+- **`build/`** — Node.js scripts that produce the four .docx files. Mostly useful if you want to verify reproducibility.
 - **`CLAUDE.md`** — instructions for using Claude (specifically, Claude Code) to keep this paper fresh.
 - **`CHANGELOG.md`** — what changed and when.
 

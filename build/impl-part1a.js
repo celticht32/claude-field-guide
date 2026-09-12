@@ -34,7 +34,7 @@ children.push(...L.callout('Watch out', 'A failure mode that has bitten others. 
 
 children.push(L.p([
   L.bold('On verification. '),
-  L.plain('Where this document states a specific version, price, or product fact, that fact was verified against current public documentation as of May 2026. Anywhere you see a specific number — pricing, model name, plan tier — it is worth re-verifying before relying on it more than a few months from now.'),
+  L.plain('Where this document states a specific version, price, or product fact, that fact was verified against current public documentation as of September 2026. Anywhere you see a specific number — pricing, model name, plan tier — it is worth re-verifying before relying on it more than a few months from now.'),
 ]));
 
 

@@ -61,6 +61,8 @@ function h1(text) {
     spacing: { before: 280, after: 200 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 8, color: COLORS.rule, space: 4 } },
     pageBreakBefore: true,
+    keepNext: true,
+    keepLines: true,
   });
 }
 
@@ -73,6 +75,8 @@ function h2(text) {
     heading: HeadingLevel.HEADING_2,
     children: [new TextRun({ text, color: COLORS.heading })],
     spacing: { before: 220, after: 140 },
+    keepNext: true,
+    keepLines: true,
   });
 }
 
@@ -81,6 +85,8 @@ function h3(text) {
   return new Paragraph({
     children: [new TextRun({ text, bold: true, size: 26 })],
     spacing: { before: 160, after: 100 },
+    keepNext: true,
+    keepLines: true,
   });
 }
 
@@ -88,6 +94,8 @@ function h4(text) {
   return new Paragraph({
     children: [new TextRun({ text, bold: true, size: 24 })],
     spacing: { before: 140, after: 80 },
+    keepNext: true,
+    keepLines: true,
   });
 }
 

@@ -3,7 +3,7 @@ const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, AlignmentType, PageBreak, HeadingLevel } = require('docx');
 const L = require('./lib');
 
-const AS_OF = 'May 2026';
+const AS_OF = 'September 2026';
 const DOC_TITLE = 'Claude Best Practices — Leadership Summary';
 const children = [];
 
@@ -73,16 +73,18 @@ children.push(L.bullet('Maintain a short, named list of anti-patterns the organi
 // ===== Section 2: What Claude is, and what changes in 2026 =====
 children.push(L.h1('2. What Claude is, and what changed by 2026'));
 
-children.push(L.p('Claude refers to a family of large language models produced by Anthropic, plus the products through which those models are used. The relevant products in mid-2026 are claude.ai (the web and mobile chat interface), Claude Desktop (a native app for macOS and Windows), and Claude Code (a command-line tool for software-engineering work). All three share an account model. Configuration done in one surface is partially inherited by the others.'));
+children.push(L.p('Claude refers to a family of large language models produced by Anthropic, plus the products through which those models are used. The relevant products are claude.ai (the web and mobile chat interface), Claude Desktop (a native app for macOS and Windows), and Claude Code (a command-line tool for software-engineering work). All three share an account model. Configuration done in one surface is partially inherited by the others.'));
 
 children.push(L.p([
-  L.plain('The current model lineup consists of '),
-  L.bold('Claude Opus 4.7'),
-  L.plain(' (the heavyweight), '),
-  L.bold('Claude Sonnet 4.6'),
-  L.plain(' (the recommended default), and '),
-  L.bold('Claude Haiku 4.5'),
-  L.plain(' (the lightweight for high-volume, latency-sensitive work). The pricing relationship is roughly 5:3:1 across the tiers, with Sonnet costing about 40 percent less than Opus while performing within one to two points of Opus on most published coding benchmarks.'),
+  L.plain('The model lineup spans a few tiers rather than one model. At any given time there is a '),
+  L.bold('frontier tier'),
+  L.plain(' (the most capable, for the hardest reasoning and highest-stakes work), a '),
+  L.bold('flagship heavyweight'),
+  L.plain(' (for hard reasoning, long agentic sessions, and multi-file work), a '),
+  L.bold('balanced default'),
+  L.plain(' (the tier most professional work should run on), and a '),
+  L.bold('high-volume lightweight'),
+  L.plain(' (for latency-sensitive, high-throughput tasks). The tiers are separated by both capability and price: moving up a tier buys more capability at a higher per-token cost, and the gap between adjacent tiers on ordinary knowledge work is usually smaller than the price gap. The specific model names, prices, and where each sits are the fast-moving facts in this space; the current values are recorded in the dated field-notes companion, which is the one file to re-check when the lineup shifts.'),
 ]));
 
 children.push(L.p('Two changes in 2026 are worth flagging at the leadership level because they affect how the platform should be deployed:'));
@@ -94,7 +96,7 @@ children.push(L.h2('Why this matters now'));
 
 children.push(L.p('Enterprise adoption of AI assistants tends to follow a predictable curve. The first wave is individual experimentation — people try the tool, get some value, and tell their colleagues. The second wave is standardization — the organization realizes that fifteen people configuring the tool fifteen different ways is leaving most of the value on the table. The third wave is integration — the tool stops being a destination and becomes a layer.'));
 
-children.push(L.p('Most organizations are between the first and second wave in mid-2026. The window to standardize before the configurations diverge is open, but narrowing. This document is intended to support that standardization decision.'));
+children.push(L.p('Most organizations are between the first and second wave today. The window to standardize before the configurations diverge is open, but narrowing. This document is intended to support that standardization decision.'));
 
 
 // ===== Section 3: The three-layer model =====
@@ -116,9 +118,9 @@ children.push(...L.buildTable(
     ['Projects',
      'Domain context. A customer, a product line, a methodology, a body of reference documents. Knowledge files attached at this layer are referenceable on demand.',
      'Every chat started inside that project. Not visible to Claude Code.'],
-    ['CLAUDE.md',
-     'Repository-specific facts. What the codebase is, what versions are pinned, what landmines exist, what the test framework expects.',
-     'Every Claude Code session opened in that repository. Survives the periodic conversation compaction that long sessions experience.'],
+    ['Project-root config (e.g. CLAUDE.md)',
+     'Facts specific to one project or working location: what it is, what versions are pinned, what landmines exist, what the tooling expects.',
+     'Whatever Claude surface operates in that location — Claude Code in a repository, or the Claude app working in that project or workspace. Survives the periodic conversation compaction that long sessions experience.'],
   ],
   [1800, 4280, 3280],
 ));

@@ -13,7 +13,7 @@ children.push(L.p('On a quarterly cadence, ask Claude to verify the version-sens
 children.push(...L.code(`Verify the version-sensitive content in this document set against current Anthropic
 documentation. Specifically check:
 
-- Model lineup (Opus / Sonnet / Haiku version numbers, context windows, pricing)
+- Model lineup (current tier names, version numbers, context windows, pricing) — verify against Anthropic docs and update the dated field-notes companion
 - Plan tier names and prices
 - Default-model-per-plan rules
 - Claude Code feature availability (hooks, subagents, agent teams, plan mode)
@@ -25,7 +25,7 @@ document's cover page. Add an entry to CHANGELOG.md describing what changed and 
 children.push(L.p('Three rules govern the mechanical updates:'));
 
 children.push(L.bullet('The verification must be against current public Anthropic documentation, not training-data memory. Ask Claude to search before answering.'));
-children.push(L.bullet('Changes get logged in CHANGELOG.md with the date and the reason. "Updated Opus pricing per Anthropic docs, May 2026" is the right shape.'));
+children.push(L.bullet('Changes get logged in CHANGELOG.md with the date and the reason. "Updated heavyweight-tier pricing per Anthropic docs, September 2026" is the right shape.'));
 children.push(L.bullet('The "As of" date on each document\'s cover page advances only when at least one substantive change was made.'));
 
 children.push(L.h3('The judgment-driven updates'));

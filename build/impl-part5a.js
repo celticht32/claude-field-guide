@@ -6,7 +6,7 @@ children.push(L.h1('9.5. Privacy and data retention'));
 children.push(L.p('Enterprise readers ask early: what does Anthropic do with the content we put into Claude? The honest summary is that the answer depends on the plan tier and the surface. This section gives the shape of the current policies and points to the places where the specifics need verification.'));
 
 children.push(...L.callout('Watch out',
-  'Privacy policies, data retention windows, and training opt-outs change. The summaries below are accurate to the best of this guide\'s knowledge as of May 2026, but the specifics need to be re-verified against Anthropic\'s current privacy documentation before being relied upon in a compliance context. Where a number matters for your decision, get it from the source on the day you need it.',
+  'Privacy policies, data retention windows, and training opt-outs change. The summaries below are accurate to the best of this guide\'s knowledge as of September 2026, but the specifics need to be re-verified against Anthropic\'s current privacy documentation before being relied upon in a compliance context. Where a number matters for your decision, get it from the source on the day you need it.',
   'warning'));
 
 children.push(L.h2('The shape of the policy, by plan tier'));

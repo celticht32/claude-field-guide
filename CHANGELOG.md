@@ -1,5 +1,67 @@
 # Changelog — Claude Field Guide
 
+## September 12, 2026 — diagram fixes, project-root reframe, heading keep-with-next
+- FIXED Figure 7: widened the three tier-result boxes so their subtitles fit inside
+  with margin; arrows re-landed on the new box edges.
+- FIXED Figure 10: text now wraps inside every box; the dotted connectors route
+  cleanly from the durable root into the two cold-reference tiers without crossing
+  boxes or text.
+- REFRAMED the Layer-3 / durable-config definition throughout: it lives at the root
+  of a project or working LOCATION (a repository, a project folder, a synced
+  workspace), not specifically a git repository, and it is read by whatever Claude
+  surface operates in that location — Claude Code, the desktop app, mobile, or web —
+  not Claude Code alone. The genuine surface asymmetry (Projects and project-root
+  config are different layers read by different surfaces) is preserved.
+- Headings now keep with the text that follows them (keepNext + keepLines on all
+  heading levels), so a section or subsection title no longer sits alone at the
+  bottom of a page with its body starting on the next.
+- CORRECTED a now-false claim: earlier editions stated a hard boundary that "Claude
+  Code reads CLAUDE.md and claude.ai does not, and vice versa." Connectors have made
+  that false — with the Google Drive connector, a claude.ai session reads a
+  project-root config file at a Drive root exactly as Claude Code reads a CLAUDE.md
+  at a repo root. Replaced the hard-boundary framing throughout with the accurate
+  rule: a surface applies a layer only when it can reach where that layer lives, and
+  connectors extend that reach. The surface-load map is now the default picture, not
+  an absolute one.
+
+
+## September 12, 2026 — genericized refresh, architecture section, fourth artifact
+- GENERICIZED the model and pricing content across all three core documents. Model
+  tables and the model-selection scenario tables now describe tiers by ROLE
+  (frontier / flagship heavyweight / balanced default / high-volume lightweight)
+  rather than by name or price, so the durable bodies survive Anthropic's model
+  releases. Figure 7 (model-selection tree) regenerated the same way. The specific
+  names, prices, and effort levels now live ONLY in the dated field-notes companion.
+- Reframed the model-default contested recommendation (Technical Lead Summary and
+  Implementation Guide Appendix A) to a "show the work, the reader decides" framing:
+  the cost-vs-capability axis, Anthropic's start-with-the-heavyweight guidance, this
+  guide's cost-aware org default, and the signals that decide it — with an individual's
+  higher default recorded as a legitimate personal calibration.
+- NEW Implementation Guide §8.6 "The seven ways to steer Claude Code" — CLAUDE.md
+  (root and subdirectory), rules (path-scoped), skills, subagents, hooks, output
+  styles / system-prompt append, rated on load timing, context cost, and authority;
+  plus the decision list and managed-settings as the org-wide enforcement surface.
+  Verified against Anthropic's own steering guidance.
+- NEW Implementation Guide §8.7 "The operating-discipline file chain" — the durable-
+  config / running-state split with the boundary rule, the decision registry
+  (supersede-not-contradict), the people/reference directory, named workflow prompts,
+  and the parallel-session lineage discipline. Generalized from a working system;
+  fully genericized. New Figure 10 (the file chain).
+- NEW fourth artifact: Power Prompts quick-reference is now built from source
+  (build-powerprompts.js) rather than existing only as a stray document, and its
+  license is corrected from MIT to CC BY-NC-ND to match the set.
+- Genericized the templates: dropped the organization-specific examples that had
+  generic equivalents, replaced the three domain-specific CLAUDE.md examples with one
+  generic worked example (05-claude-md-repo-example.md), removed the personal-project
+  template. Package-contents tree and Figure 5 updated to match.
+- Superseded sonnet5-field-notes.md with model-field-notes-2026-09.md: current lineup,
+  the cancelled Sonnet price increase (introductory rate now permanent), Claude Code's
+  current surface (plugins, managed settings, auto permission mode), and the author's
+  personal heavyweight-default calibration.
+- "As of" dates advanced to September 2026 across all documents. All facts re-verified
+  against current Anthropic documentation.
+
+
 ## June 30, 2026 — operating discipline promoted to a fourth pillar
 - Restructured so the operating discipline is a first-class element alongside the
   three layers, not a back-of-guide example. New Implementation Guide §2.5 "The

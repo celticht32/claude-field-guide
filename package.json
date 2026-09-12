@@ -9,7 +9,8 @@
     "build:leadership": "cd build && node build-leadership.js",
     "build:techlead": "cd build && node build-techlead.js",
     "build:impl": "cd build && node build-impl.js",
-    "build:all": "npm run build:leadership && npm run build:techlead && npm run build:impl"
+    "build:all": "npm run build:leadership && npm run build:techlead && npm run build:impl && npm run build:powerprompts",
+    "build:powerprompts": "cd build && node build-powerprompts.js"
   },
   "dependencies": {
     "docx": "^9.7.0"

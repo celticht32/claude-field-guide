@@ -10,11 +10,11 @@ children.push(L.bullet([L.bold('Prompt-engineering tactics. '), L.plain('Zero-sh
 
 children.push(L.bullet([L.bold('Domain-specific customizations. '), L.plain('Finance, healthcare, legal, and other regulated domains have legitimate needs that go beyond what this guide covers. The framework here is industry-agnostic on purpose. Your compliance team and your domain experts should layer on top of it, not be replaced by it.')]));
 
-children.push(L.bullet([L.bold('Detailed Claude Code feature tutorials. '), L.plain('Claude Code ships fast. Features that exist in May 2026 may behave differently in November. Section 8.5 names the operational surface and the durable patterns; tactical depth on each feature belongs with Anthropic\'s living documentation.')]));
+children.push(L.bullet([L.bold('Detailed Claude Code feature tutorials. '), L.plain('Claude Code ships fast. Features that exist in September 2026 may behave differently in November. Section 8.5 names the operational surface and the durable patterns; tactical depth on each feature belongs with Anthropic\'s living documentation.')]));
 
 children.push(L.bullet([L.bold('Specific tool and connector recommendations. '), L.plain('"Connect Notion / Slack / Linear" advice ages poorly and depends on what your organization already runs. Section 9 covers the risk-stratification posture; the specific tool list is yours to build.')]));
 
-children.push(L.bullet([L.bold('Performance and benchmark deep-dives. '), L.plain('Whether Opus 4.7 outperforms a competing model by 2.3 points on a specific benchmark is not actionable for the readers this paper is written for. The recommendations on model selection (Section 4) are based on the relative shape of the lineup, not the absolute numbers.')]));
+children.push(L.bullet([L.bold('Performance and benchmark deep-dives. '), L.plain('Whether the heavyweight tier outperforms a competing model by a couple of points on a specific benchmark is not actionable for the readers this paper is written for. The recommendations on model selection (Section 4) are based on the relative shape of the lineup, not the absolute numbers.')]));
 
 children.push(L.bullet([L.bold('Multi-model orchestration. '), L.plain('Some publications recommend routing between Claude, GPT, and Gemini based on task type. This is genuinely useful at scale, and genuinely premature for most organizations. The case for sticking with one tool and configuring it well is stronger than the case for orchestrating three tools poorly.')]));
 

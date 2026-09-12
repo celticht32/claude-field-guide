@@ -6,7 +6,7 @@ const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, AlignmentType } = require('docx');
 const L = require('./lib');
 
-const AS_OF = 'May 2026';
+const AS_OF = 'September 2026';
 const DOC_TITLE = 'Claude Best Practices — Implementation Guide';
 const children = [];
 
@@ -52,6 +52,7 @@ require('./impl-part4-prelude')(children, L);    // §1.5
 require('./impl-part1b')(children, L);           // §2, §3, §4
 require('./impl-part2')(children, L);            // §5, §6, §7, §8
 require('./impl-part4-postlude')(children, L);   // §8.5
+require('./impl-part4-steering')(children, L);    // §8.6, §8.7
 require('./impl-part3a')(children, L);           // §9
 require('./impl-part5a')(children, L);           // §9.5
 require('./impl-part3b1')(children, L);          // §10

@@ -9,7 +9,7 @@ children.push(L.h2('The setup, before the work starts'));
 
 children.push(L.p('Alice has been on the team for two months. Her first week, the tech lead walked her through the onboarding checklist (Section 7). What she has in place:'));
 
-children.push(L.bullet('User Preferences applied: tone, formatting, intellectual-honesty rules, the capability reminders, default to Sonnet 4.6.'));
+children.push(L.bullet('User Preferences applied: tone, formatting, intellectual-honesty rules, the capability reminders, default to the balanced tier.'));
 children.push(L.bullet('Added to two claude.ai Projects: "Backend engineering" (her main project) and "Customer engagement" (for any customer-facing artifact work).'));
 children.push(L.bullet('Three of her repos have CLAUDE.md files committed at the root. The two newest ones do not — that is a flag she has filed for the tech lead.'));
 children.push(L.bullet('She has read the anti-patterns list (Section 6) and can name about five of them by memory.'));
@@ -28,7 +28,7 @@ the cross-region replication design.
 
 Format as a 4-5 bullet Slack post. No emoji. Direct tone.`));
 
-children.push(L.p('Sonnet returns a draft in 12 seconds. Three bullets, the right tone. Alice tweaks one sentence and ships it. Total time: about 90 seconds. Notice what she did not do: she did not introduce herself, explain that she works on the backend team, explain that the team uses Slack, explain that they avoid emoji. The User Preferences and the project instructions handled all of that.'));
+children.push(L.p('The balanced-default tier returns a draft in a few seconds. Three bullets, the right tone. Alice tweaks one sentence and ships it. Total time: about 90 seconds. Notice what she did not do: she did not introduce herself, explain that she works on the backend team, explain that the team uses Slack, explain that they avoid emoji. The User Preferences and the project instructions handled all of that.'));
 
 children.push(...L.callout('Note',
   'In the pre-three-layer workflow, the same task would have taken Alice 3-4 turns: type a paragraph of context, type the prompt, get a draft that uses emoji and addresses "the team" formally, correct the tone, get a better draft, ship. The math compounds — multiply this saving by the dozens of similar tasks she does in a week.',
@@ -75,7 +75,7 @@ children.push(...L.callout('Lesson learned',
 
 children.push(L.h2('2:30 PM — a long Claude Code session'));
 
-children.push(L.p('Alice settles in for the afternoon\'s real work: implementing the audit-log retention feature. She starts a Claude Code session, switches to Opus 4.7 because she expects a multi-file refactor across the storage layer, and enters plan mode:'));
+children.push(L.p('Alice settles in for the afternoon\'s real work: implementing the audit-log retention feature. She starts a Claude Code session, switches up to the flagship heavyweight tier because she expects a multi-file refactor across the storage layer, and enters plan mode:'));
 
 children.push(...L.code(`I need to add configurable retention to the audit-log subsystem. Currently
 logs are retained for 90 days hard-coded. New requirement: per-tenant

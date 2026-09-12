@@ -157,19 +157,19 @@ children.push(L.h2('Claude keeps asking me to clarify things it should know'));
 
 children.push(L.p('This usually means context that should be in a layer is missing. Diagnose with one question: "Where would this context live if I never wanted to type it again?" Then put it there. The decision tree in Section 2 helps. Common culprits: a domain fact that belongs in the project but is not there yet; a repo convention that belongs in CLAUDE.md but the repo does not have one yet.'));
 
-children.push(L.h2('Claude keeps suggesting Opus when I want Sonnet (or vice versa)'));
+children.push(L.h2('Claude keeps suggesting a higher tier when I want the default (or vice versa)'));
 
-children.push(L.p('The User Preferences template already includes "do not suggest the switch unless the task is genuinely Opus-class." If suggestions are still happening, the assistant is judging the task differently than you are. Two options:'));
+children.push(L.p('The User Preferences template already includes "do not suggest the switch unless the task is genuinely heavyweight-class." If suggestions are still happening, the assistant is judging the task differently than you are. Two options:'));
 
 children.push(L.bullet([L.bold('If you agree the task is hard: '), L.plain('switch models.')]));
-children.push(L.bullet([L.bold('If you do not: '), L.plain('tell it once, in chat, "Sonnet is fine for this — stop suggesting Opus." If it happens across many chats, sharpen the preference rule.')]));
+children.push(L.bullet([L.bold('If you do not: '), L.plain('tell it once, in chat, "the default tier is fine for this — stop suggesting a higher one." If it happens across many chats, sharpen the preference rule.')]));
 
 children.push(L.h2('Responses are getting cut off or hitting message limits faster than expected'));
 
-children.push(L.p('On Pro plans, message limits scale with the model (Opus uses your quota faster than Sonnet, which uses it faster than Haiku). If you are hitting limits more often than you used to:'));
+children.push(L.p('On individual plans, message limits scale with the tier (the heavyweight uses your quota faster than the balanced default, which uses it faster than the lightweight). If you are hitting limits more often than you used to:'));
 
 children.push(L.bullet('Check which model you are on. The model picker is in the composer.'));
-children.push(L.bullet('If you are on Opus by default, switch back to Sonnet for routine work.'));
+children.push(L.bullet('If you are on the heavyweight tier by default, switch back to the balanced default for routine work.'));
 children.push(L.bullet('If responses are unusually long, the User Preferences rule for concise responses may not be landing — re-check the wording.'));
 
 children.push(L.h2('The generated document looks broken in Google Docs but renders fine in LibreOffice'));
@@ -240,23 +240,26 @@ children.push(...L.code(`claude-field-guide/
 ├── Claude_Best_Practices_Leadership_Summary.docx           ← Part 1
 ├── Claude_Best_Practices_Technical_Lead_Summary.docx       ← Part 2
 ├── Claude_Best_Practices_Implementation_Guide.docx         ← Part 3 (this document)
+├── Claude_Best_Practices_Power_Prompts.docx                ← Addendum (quick reference)
 └── templates/
     ├── 01-user-preferences.md                              ← Settings → Profile (Layer 1)
-    ├── 02-project-instructions-couchbase-engineering.md    ← into "Software engineering" project
-    ├── 03-project-instructions-customer-engagement.md      ← into "Customer engagement" project
-    ├── 04-project-instructions-larp.md                     ← into "LARP" project (optional)
-    ├── 05-claude-md-couchbase-migration-accelerator.md     ← rename to CLAUDE.md, commit
-    ├── 06-claude-md-cb-blob-store.md                       ← rename to CLAUDE.md, commit
-    └── 07-claude-md-couchbase-analytics-mcp-server.md      ← rename to CLAUDE.md, commit`));
+    ├── 02-project-instructions-engineering.md              ← into an "Engineering" project
+    ├── 03-project-instructions-customer-work.md            ← into a "Customer work" project
+    ├── 04-project-instructions-personal.md                 ← into a "Personal" project (optional)
+    ├── 05-claude-md-repo-example.md                        ← rename to CLAUDE.md, commit
+    ├── 05-repo-config-template.md                          ← repo-config reference
+    ├── 06-skill-authoring-reference.md                     ← verified skill-authoring rules
+    ├── 07-state-file-template.md                           ← running-state / checkpoint file
+    └── 08-decision-registry-template.md                    ← decision registry`));
 
 children.push(L.h2('Suggested rollout order'));
 
 children.push(L.p('If you want to phase this in instead of doing it all at once:'));
 
-children.push(L.numbered([L.bold('Today (5 minutes): '), L.plain('paste 01-user-preferences.md into Settings → Profile. This alone gets you the "do not guess, ask questions" rule, the licensing convention, the docx formatting rule, the "default to Sonnet, default to concise, stop when done" rules, and the capability reminders so Claude does not claim it cannot make a Word doc — all on every chat.')]));
+children.push(L.numbered([L.bold('Today (5 minutes): '), L.plain('paste 01-user-preferences.md into Settings → Profile. This alone gets you the "do not guess, ask questions" rule, the licensing convention, the docx formatting rule, the "default to the balanced tier, default to concise, stop when done" rules, and the capability reminders so Claude does not claim it cannot make a Word doc — all on every chat.')]));
 children.push(L.numbered([L.bold('Today (15 minutes): '), L.plain('create the Software engineering project (or your team\'s equivalent) and paste in the matching instructions. Start your next domain-specific chat inside it.')]));
 children.push(L.numbered([L.bold('This week: '), L.plain('commit the three CLAUDE.md files to their repos. Next Claude Code session in any of them picks up the context automatically.')]));
-children.push(L.numbered([L.bold('When convenient: '), L.plain('create the Customer engagement project, and the LARP project if you want it.')]));
+children.push(L.numbered([L.bold('When convenient: '), L.plain('create the customer-work project, and a personal project if you want one.')]));
 children.push(L.bullet([L.bold('Within the first month: '), L.plain('walk through the data-classification matrix (Section 5) with the team, socialize the anti-patterns (Section 6), and identify the first one or two workflows worth turning into fence skills (Section 8).')]));
 
 children.push(L.h2('What is NOT covered by this package'));

@@ -333,7 +333,7 @@ ${STYLE}
 
 <!-- Three example skills -->
 <rect x="40" y="90" width="260" height="320" rx="8" class="panel"/>
-<text x="170" y="118" class="text-bold" text-anchor="middle">couchbase-mcp</text>
+<text x="170" y="118" class="text-bold" text-anchor="middle">internal-api-mcp</text>
 <text x="170" y="134" class="text-small" text-anchor="middle">(operational skill)</text>
 
 <text x="60" y="170" class="text-bold">Allows</text>
@@ -444,15 +444,15 @@ ${[
 // =====================================================================
 // Diagram 7: Model-selection decision tree
 // =====================================================================
-const d7 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540">
+const d7 = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 540" width="910" height="540">
 ${STYLE}
 <rect width="900" height="540" class="bg"/>
 <text x="450" y="36" class="text-title" text-anchor="middle">Which model? — A decision tree with concrete signals</text>
 
-<!-- Root: start with Sonnet -->
-<rect x="320" y="64" width="260" height="56" rx="8" class="panel-h"/>
-<text x="450" y="88" class="text-bold" text-anchor="middle">Default: Sonnet 4.6</text>
-<text x="450" y="106" class="text-small" text-anchor="middle">~98% of Opus on coding, 40% cheaper, faster</text>
+<!-- Root: start with the balanced default -->
+<rect x="280" y="64" width="340" height="56" rx="8" class="panel-h"/>
+<text x="450" y="88" class="text-bold" text-anchor="middle">Default: balanced tier</text>
+<text x="450" y="106" class="text-small" text-anchor="middle">Close to heavyweight quality on routine work; cheaper, faster</text>
 
 <line x1="450" y1="120" x2="450" y2="150" class="arrow"/>
 
@@ -461,11 +461,11 @@ ${STYLE}
 <text x="450" y="174" class="text-bold" text-anchor="middle">Is this short, well-defined, repetitive?</text>
 <text x="450" y="192" class="text-small" text-anchor="middle">(extraction, classification, routing, summarization at scale)</text>
 
-<line x1="610" y1="180" x2="700" y2="180" class="arrow"/>
+<line x1="610" y1="180" x2="678" y2="180" class="arrow"/>
 <text x="655" y="172" class="text-small" text-anchor="middle">Yes</text>
-<rect x="700" y="155" width="170" height="56" rx="8" class="panel-g"/>
-<text x="785" y="180" class="text-bold" text-anchor="middle">Haiku 4.5</text>
-<text x="785" y="196" class="text-small" text-anchor="middle">$1/$5, fast, 200K ctx</text>
+<rect x="678" y="155" width="210" height="56" rx="8" class="panel-g"/>
+<text x="783" y="180" class="text-bold" text-anchor="middle">Lightweight tier</text>
+<text x="783" y="196" class="text-small" text-anchor="middle">Fastest, lowest cost</text>
 
 <line x1="450" y1="206" x2="450" y2="236" class="arrow"/>
 <text x="475" y="224" class="text-small">No</text>
@@ -475,11 +475,11 @@ ${STYLE}
 <text x="450" y="260" class="text-bold" text-anchor="middle">Genuinely hard reasoning?</text>
 <text x="450" y="278" class="text-small" text-anchor="middle">(architecture, multi-file refactor, subtle debugging)</text>
 
-<line x1="610" y1="266" x2="700" y2="266" class="arrow"/>
+<line x1="610" y1="266" x2="678" y2="266" class="arrow"/>
 <text x="655" y="258" class="text-small" text-anchor="middle">Yes</text>
-<rect x="700" y="240" width="170" height="56" rx="8" class="panel-w"/>
-<text x="785" y="266" class="text-bold" text-anchor="middle">Opus 4.7</text>
-<text x="785" y="282" class="text-small" text-anchor="middle">$5/$25, 1M ctx</text>
+<rect x="678" y="240" width="210" height="56" rx="8" class="panel-w"/>
+<text x="783" y="266" class="text-bold" text-anchor="middle">Heavyweight tier</text>
+<text x="783" y="282" class="text-small" text-anchor="middle">Most capable reasoning</text>
 
 <line x1="450" y1="292" x2="450" y2="322" class="arrow"/>
 <text x="475" y="310" class="text-small">No</text>
@@ -489,21 +489,21 @@ ${STYLE}
 <text x="450" y="346" class="text-bold" text-anchor="middle">Long autonomous Claude Code session?</text>
 <text x="450" y="364" class="text-small" text-anchor="middle">(many-step refactor, agent-team, build-test-iterate loop)</text>
 
-<line x1="610" y1="352" x2="700" y2="352" class="arrow"/>
+<line x1="610" y1="352" x2="678" y2="352" class="arrow"/>
 <text x="655" y="344" class="text-small" text-anchor="middle">Yes</text>
-<rect x="700" y="326" width="170" height="56" rx="8" class="panel-w"/>
-<text x="785" y="352" class="text-bold" text-anchor="middle">Opus 4.7</text>
-<text x="785" y="368" class="text-small" text-anchor="middle">heavy lifter</text>
+<rect x="678" y="326" width="210" height="56" rx="8" class="panel-w"/>
+<text x="783" y="352" class="text-bold" text-anchor="middle">Heavyweight tier</text>
+<text x="783" y="368" class="text-small" text-anchor="middle">heavy lifter</text>
 
 <line x1="450" y1="378" x2="450" y2="410" class="arrow"/>
 <text x="475" y="397" class="text-small">No</text>
 
-<!-- Stay on Sonnet -->
+<!-- Stay on the balanced default -->
 <rect x="290" y="410" width="320" height="56" rx="8" class="panel-h"/>
-<text x="450" y="434" class="text-bold" text-anchor="middle">Stay on Sonnet 4.6</text>
+<text x="450" y="434" class="text-bold" text-anchor="middle">Stay on the balanced tier</text>
 <text x="450" y="452" class="text-small" text-anchor="middle">Most professional work lives here.</text>
 
-<text x="450" y="510" class="text-small" text-anchor="middle">Switch up only when Sonnet visibly struggles. Switch down when cost adds up on simple work.</text>
+<text x="450" y="510" class="text-small" text-anchor="middle">Switch up only when the default visibly struggles. Switch down when cost adds up on simple work.</text>
 </svg>`;
 
 // =====================================================================

@@ -74,9 +74,9 @@ After rebuild, validate each docx and convert to PDF as a final check. The Imple
 
 ## The seven templates
 
-The Markdown templates in `templates/` carry domain-specific content (Couchbase engineering, customer engagement work, a LARP side project). They are real examples, not generic. They are intended to be adapted, not consumed unchanged — a different team copying them should substitute their own domain.
+The Markdown templates in `templates/` are generic, domain-neutral examples (an engineering project, customer-facing work, a personal project, a worked repo CLAUDE.md, a repo-config reference, a skill-authoring reference, a running-state file, and a decision registry). They are intended to be adapted, not consumed unchanged — a team copying them substitutes their own domain.
 
-When proposing edits to templates, treat them like the docs: match the voice, advance the "As of" date if substantive, log the change. The Couchbase-specific facts (versions, conventions, landmines) need a sanity-check against current Couchbase documentation if more than a quarter has passed.
+When proposing edits to templates, treat them like the docs: match the voice, advance the "As of" date if substantive, log the change. Keep the templates generic — no organization-specific names, repos, or people; they demonstrate the pattern and the reader supplies their own domain.
 
 ## Voice and tone
 

@@ -32,7 +32,7 @@
 
 <!-- Three example skills -->
 <rect x="40" y="90" width="260" height="320" rx="8" class="panel"/>
-<text x="170" y="118" class="text-bold" text-anchor="middle">couchbase-mcp</text>
+<text x="170" y="118" class="text-bold" text-anchor="middle">internal-api-mcp</text>
 <text x="170" y="134" class="text-small" text-anchor="middle">(operational skill)</text>
 
 <text x="60" y="170" class="text-bold">Allows</text>

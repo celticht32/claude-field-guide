@@ -20,7 +20,7 @@ children.push(L.p('If a team member is typing the same paragraph of context into
 children.push(L.p([L.italic('How to measure: '), L.plain('observe. Pair with a team member for an hour and watch what they type at the start of chats.')]));
 
 children.push(L.h3('Default model choice'));
-children.push(L.p('Where is the team defaulting? If everyone is on Opus regardless of task, you are paying a quota tax. If everyone is on Haiku regardless of task, you are leaving capability on the table. The right default is Sonnet for most work, with explicit deviations for clear-signal cases.'));
+children.push(L.p('Where is the team defaulting? If everyone is on the heavyweight tier regardless of task, you are paying a quota tax. If everyone is on the lightweight tier regardless of task, you are leaving capability on the table. The right default is the balanced tier for most work, with explicit deviations for clear-signal cases.'));
 
 children.push(L.p([L.italic('How to measure: '), L.plain('on Team/Enterprise, the usage dashboard exposes this. On individual plans, ask.')]));
 
@@ -42,7 +42,7 @@ children.push(...L.buildTable(
   ['Signal', 'Likely cause', 'Fix'],
   [
     ['Round-trips still high after a month', 'Layers are too short, too long, or wrong', 'Pair with the team member and review the layer setup together. Often the User Preferences are missing the "ask before guessing" rule or are stuffed with domain context that belongs elsewhere.'],
-    ['Team defaulting to Opus when Sonnet would do', 'No explicit rule about model choice', 'Add an explicit rule to User Preferences. The line "Default to Sonnet 4.6; do not lobby for Opus" works.'],
+    ['Team defaulting to a higher tier when the balanced default would do', 'No explicit rule about tier choice', 'Add an explicit rule to User Preferences. A line like "Default to the balanced tier; reach up only when the work needs it" works.'],
     ['Project context being re-typed in chat', 'Either the project does not have the context, or the team member is not starting chats inside the project', 'Investigate which one. The fix differs.'],
   ],
   [2680, 2480, 4200],
